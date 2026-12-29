@@ -72,6 +72,8 @@ This returns `lines`, `points`, `penDown`, `penUp` and `seconds`, in total and f
 
 [examples/node.js](examples/node.js) plots a grid and contour rings with two pens. Run it with `pnpm example`.
 
+The [docs](https://liamegan.github.io/Pencilcase/penup/) explain all of this with live examples.
+
 ## Development
 
 Penup lives in the [Pencilcase](https://github.com/liamegan/Pencilcase) monorepo. Run `pnpm install` at its root, then in this folder:

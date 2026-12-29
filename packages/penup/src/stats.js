@@ -4,7 +4,7 @@ import { travelOf } from "./order.js"
 
 /**
  * @typedef {import("./index.js").Layer} Layer
- * @typedef {import("./index.js").LineStats} LineStats
+ * @typedef {import("./index.js").LayerStats} LayerStats
  * @typedef {import("./index.js").Stats} Stats
  * @typedef {import("./index.js").StatsOptions} StatsOptions
  */
@@ -32,7 +32,7 @@ const statsOf = (layers, home, options) => {
       seconds: penDown / drawSpeed + penUp / travelSpeed + lines.length * liftTime,
     }
   })
-  /** @type {(key: keyof LineStats) => number} */
+  /** @type {(key: Exclude<keyof LayerStats, "name">) => number} */
   const total = (key) => each.reduce((sum, layer) => sum + layer[key], 0)
   return {
     lines: total("lines"),

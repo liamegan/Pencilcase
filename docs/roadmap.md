@@ -6,16 +6,6 @@ Every package will swap artwork as plain points: lists of `[x, y]`, or `{ points
 
 SVGriddle has [a roadmap of its own](/svgriddle/roadmap).
 
-## Next: plotting
-
-**`penup`** gets lines from any package ready for a pen plotter.
-
-- Cuts lines off at the edge of the page, or at a margin.
-- Drops points you wouldn't miss, removes lines drawn twice, and joins lines that meet.
-- Orders lines so the pen travels less between them.
-- Estimates how long the plot will take.
-- Writes an SVG with a layer for each pen.
-
 ## Shape operations
 
 For any shape, whether or not it came from a grid.
@@ -46,5 +36,5 @@ Fill a shape with circles, dots or motifs. Evenly spread points come first, then
 ## Existing projects
 
 - **[Turtleman](https://github.com/liamegan/Turtleman)**, for turtle graphics, would move here and keep its name on npm. It would gain tests and types, and return its lines as points.
-- **Grid plotter**, a page for designing grids with SVGriddle, would be the first tool in `apps/`. It would export its files through `penup`.
+- **Grid plotter**, a page for designing grids with SVGriddle, would be the first tool in `apps/`. It would export its files through [Penup](/penup/).
 - **Drawer** would stay a separate project that builds on these packages. It adds sheets, pens, 3D and hiding lines behind others.

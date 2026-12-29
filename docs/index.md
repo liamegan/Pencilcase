@@ -24,12 +24,20 @@ Turn any shape into contour lines, waves, spirals and hatching, then draw letter
 
 [Read the Contourist docs](/contourist/)
 
+## Penup
+
+Get lines ready for a pen plotter: tidy them, order them to save time, and write an SVG with a layer for each pen. Reach for it when a drawing is finished and you want it on paper.
+
+<Example src="penup/travel" label="A honeycomb, with dashes where the pen travels between lines" :height="300" />
+
+[Read the Penup docs](/penup/)
+
 ## Together
 
 SVGriddle's cells are shapes, so Contourist can fill them. Here every cell of a grid has rings of its own:
 
 <Example src="contourist/cells" label="A grid where each cell is filled with its own rings" :height="300" />
 
-[See how it's done](/contourist/lines/shapes#from-svgriddle)
+[See how it's done](/contourist/lines/shapes#from-svgriddle), then [plot the grid and its rings with two pens](/penup/guides/layers).
 
-More packages are planned, starting with one for pen plotting. See the [roadmap](/roadmap).
+More packages are planned. See the [roadmap](/roadmap).

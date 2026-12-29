@@ -178,6 +178,9 @@ importers:
       contourist:
         specifier: workspace:^
         version: link:../packages/contourist
+      penup:
+        specifier: workspace:^
+        version: link:../packages/penup
       svgriddle:
         specifier: workspace:^
         version: link:../packages/svgriddle

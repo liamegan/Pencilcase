@@ -53,6 +53,30 @@ export const packages: Package[] = [
     ],
   },
   {
+    name: "penup",
+    title: "Penup",
+    description:
+      "Get lines ready for a pen plotter: tidy them, order them to save time, and write an SVG with a layer for each pen.",
+    sidebar: [
+      {
+        text: "Getting started",
+        items: [
+          { text: "Introduction", link: "/" },
+          { text: "Installation", link: "/getting-started/installation" },
+          { text: "Your first plot", link: "/getting-started/first-plot" },
+        ],
+      },
+      {
+        text: "Guides",
+        items: [
+          { text: "Layers and pens", link: "/guides/layers" },
+          { text: "Tidying lines", link: "/guides/tidying" },
+          { text: "Estimating time", link: "/guides/time" },
+        ],
+      },
+    ],
+  },
+  {
     name: "svgriddle",
     title: "SVGriddle",
     description:

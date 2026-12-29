@@ -1,0 +1,25 @@
+{
+  "name": "pencilcase",
+  "private": true,
+  "description": "A monorepo of drawing utilities.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Liam Egan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liamegan/Pencilcase.git"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "check": "pnpm -r run check",
+    "test": "pnpm -r run test",
+    "docs:build": "pnpm -r run docs:build",
+    "changeset": "changeset",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
+    "release": "changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0"
+  }
+}

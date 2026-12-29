@@ -1,5 +1,11 @@
 # svgriddle
 
+## 1.1.0
+
+### Minor Changes
+
+- [#6](https://github.com/liamegan/Pencilcase/pull/6) [`1d21e72`](https://github.com/liamegan/Pencilcase/commit/1d21e720c24da3312b117089dbe92f28cae8549d) Thanks [@liamegan](https://github.com/liamegan)! - Add `grid.strokeLines(cells?, flatness?)`, which returns the same strokes as `strokes()` as lists of points instead of path strings.
+
 ## 1.0.1
 
 ### Patch Changes

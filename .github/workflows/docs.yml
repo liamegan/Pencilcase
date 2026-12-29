@@ -43,16 +43,10 @@ jobs:
       - name: Build docs
         run: pnpm docs:build
 
-      # Each package's docs get a folder: liamegan.github.io/Pencilcase/<package>/
-      - name: Collect sites
-        run: |
-          mkdir site
-          cp -r packages/svgriddle/docs/.vitepress/dist site/svgriddle
-
       - name: Upload site
         uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: docs/.vitepress/dist
 
   deploy:
     needs: build

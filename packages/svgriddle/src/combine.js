@@ -1,7 +1,13 @@
 import { frame } from "./geometry.js"
 import { buildGrid } from "./grids.js"
 import { buildArrangement, contains } from "./arrangement.js"
-import { primitivesPath, halfEdgesPath, loopPoints, chainEdges } from "./paths.js"
+import {
+  primitivesPath,
+  halfEdgesPath,
+  loopPoints,
+  chainLine,
+  chainEdges,
+} from "./paths.js"
 import { checkPositive, resolveOptions } from "./options.js"
 
 /**
@@ -97,7 +103,7 @@ class Combined {
     const ids = new Set()
     for (const cell of chosen) {
       if (!cell || this.cells[cell.id] !== cell)
-        throw new TypeError("strokes() takes cells from the same grid.")
+        throw new TypeError("Strokes can only be made from this grid's own cells.")
       for (const loop of regions[cell.id].loops) for (const h of loop) ids.add(h >> 1)
     }
     return ids
@@ -133,6 +139,12 @@ const combine = (grids, options) => {
       chainEdges(arrangement, combined.edgeIds(cells)).map((chain) =>
         halfEdgesPath(arrangement, chain)
       ),
+    strokeLines: (cells, flatness = DEFAULT_FLATNESS) => {
+      checkPositive("flatness", flatness)
+      return chainEdges(arrangement, combined.edgeIds(cells)).map((chain) =>
+        chainLine(arrangement, chain, flatness)
+      )
+    },
   }
 }
 

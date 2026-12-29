@@ -90,7 +90,7 @@ This page needs no build step. The import map tells the browser where to find bo
 
 | Export | What it does |
 | --- | --- |
-| `combine(grids, options)` | Overlays grids and returns `cells`, `vertices`, `cellAt(x, y)`, `path()` and `strokes(cells?)`. |
+| `combine(grids, options)` | Overlays grids and returns `cells`, `vertices`, `cellAt(x, y)`, `path()`, `strokes(cells?)` and `strokeLines(cells?, flatness?)`. |
 | `square()`, `triangular()`, `hexagonal()`, `concentric()`, `polar()` | Describe a grid as a plain, JSON-safe object. |
 | `gridPath(grid, options)` | Path data for one grid, without combining. Quick enough to call while dragging. |
 | `gridParams` | Each grid's parameters, with defaults, ranges, steps and units, for building controls. |

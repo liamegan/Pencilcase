@@ -223,3 +223,64 @@ describe("strokes", () => {
     expect(() => grid.strokes([null])).toThrow(TypeError)
   })
 })
+
+describe("strokeLines", () => {
+  const numbers = (d) => d.match(/-?[\d.]+/g).map(Number)
+  const lengthOfLine = ({ points, closed }) =>
+    sum(
+      (closed ? [...points, points[0]] : points)
+        .slice(1)
+        .map(([x, y], i) => Math.hypot(x - points[i][0], y - points[i][1]))
+    )
+
+  test.each(Object.entries(mixes))("follow strokes(): %s", (_, grids) => {
+    const grid = combine(grids, page)
+    for (const cells of [undefined, grid.cells.filter(({ id }) => id % 3 === 0)]) {
+      const paths = grid.strokes(cells)
+      const lines = grid.strokeLines(cells, 0.001)
+      expect(lines).toHaveLength(paths.length)
+      lines.forEach((line, i) => {
+        const { points, closed } = line
+        const path = numbers(paths[i])
+        expect(closed).toBe(paths[i].endsWith("Z"))
+        const last = closed ? points[0] : points[points.length - 1]
+        ;[...points[0], ...last].forEach((value, j) =>
+          expect(value).toBeCloseTo([...path.slice(0, 2), ...path.slice(-2)][j], 2)
+        )
+        const drawn = lengthOf(paths[i])
+        expect(Math.abs(lengthOfLine(line) - drawn)).toBeLessThan(drawn * 0.005 + 0.01)
+      })
+    }
+  })
+
+  test("don't repeat a closed stroke's first point", () => {
+    const grid = combine([square({ cellWidth: 25, cellHeight: 25 })], page)
+    const [line, ...others] = grid.strokeLines([grid.cellAt(30, 30)])
+    expect(others).toEqual([])
+    expect(line.closed).toBe(true)
+    expect(line.points).toHaveLength(4)
+  })
+
+  test("keep arcs within the flatness", () => {
+    const grid = combine([concentric({ rings: 1, spacing: 40 })], page)
+    const inner = [grid.cellAt(50, 50)]
+    const strays = (flatness) => {
+      const [{ points }] = grid.strokeLines(inner, flatness)
+      return points.map(([x, y], i) => {
+        const [x2, y2] = points[(i + 1) % points.length]
+        expect(Math.hypot(x - 50, y - 50)).toBeCloseTo(40)
+        return 40 - Math.hypot((x + x2) / 2 - 50, (y + y2) / 2 - 50)
+      })
+    }
+    expect(Math.max(...strays())).toBeLessThanOrEqual(0.1 + 1e-9)
+    expect(Math.max(...strays(1))).toBeGreaterThan(0.1)
+    expect(Math.max(...strays(1))).toBeLessThanOrEqual(1 + 1e-9)
+  })
+
+  test("refuse another grid's cells and a bad flatness", () => {
+    const grid = combine([square()], page)
+    expect(grid.strokeLines([])).toEqual([])
+    expect(() => grid.strokeLines(combine([], page).cells)).toThrow(TypeError)
+    expect(() => grid.strokeLines(undefined, 0)).toThrow(RangeError)
+  })
+})

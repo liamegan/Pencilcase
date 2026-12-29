@@ -1,0 +1,23 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "extends": [
+    "../typedoc.base.json"
+  ],
+  "name": "SVGriddle",
+  "entryPoints": [
+    "../../packages/svgriddle/src/index.js"
+  ],
+  "tsconfig": "../../packages/svgriddle/tsconfig.json",
+  "out": "./api",
+  "docsRoot": "../",
+  "externalSymbolLinkMappings": {
+    "wtc-math": {
+      "*": "https://wethegit.github.io/wtc-math/"
+    }
+  },
+  "intentionallyNotDocumented": [
+    "CustomGrid.__type.type",
+    "CustomGrid.__type.x",
+    "CustomGrid.__type.y"
+  ]
+}

@@ -90,7 +90,7 @@ Each line has its `points`, `kind`, `side`, `step`, `distance`, `depth` and `gap
 | `slice(from, to)`, `offset(across)`, `reversed()` | More lines. |
 | `path()` | SVG path data. |
 
-The [docs](docs/index.md) explain all of this with live examples. Run them with `pnpm docs:dev`.
+The [docs](https://liamegan.github.io/Pencilcase/contourist/) explain all of this with live examples.
 
 ## Development
 
@@ -99,9 +99,9 @@ Contourist lives in the [Pencilcase](https://github.com/liamegan/Pencilcase) mon
 ```sh
 pnpm check          # type-check, then test in Node
 pnpm test:browser   # the same tests in your browser
-pnpm docs:dev       # the docs site
-pnpm docs:build     # fails on undocumented exports and dead links
 ```
+
+The docs are in [`docs/contourist`](../../docs/contourist). Run them with `pnpm docs:dev` at the root.
 
 See the [root README](../../README.md#releases) for how to release it.
 

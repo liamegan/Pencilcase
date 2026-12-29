@@ -1,6 +1,7 @@
 packages:
   - packages/*
   - apps/*
+  - docs
 
 # esbuild's install script only speeds up its CLI, so it isn't needed.
 allowBuilds:

@@ -1,7 +1,7 @@
 // Writes plot.svg beside this file: a grid in black, with rings in red inside some of its cells.
 import { writeFileSync } from "node:fs"
 import { fromPolygons, trace } from "contourist"
-import { plan } from "penup"
+import { plan } from "@liamegan1/penup"
 import { combine, polar, square } from "svgriddle"
 
 const page = { width: 210, height: 297, margin: 15 }

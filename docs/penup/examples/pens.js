@@ -1,5 +1,5 @@
 import { fromPolygons, trace } from "contourist"
-import { plan } from "penup"
+import { plan } from "@liamegan1/penup"
 import { combine, polar, square } from "svgriddle"
 import { addCheckbox, pathOf } from "./draw.js"
 

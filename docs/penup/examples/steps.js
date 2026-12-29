@@ -1,4 +1,4 @@
-import { plan } from "penup"
+import { plan } from "@liamegan1/penup"
 import { addCheckbox, drawTravel } from "./draw.js"
 import { hexagons } from "./hexagons.js"
 

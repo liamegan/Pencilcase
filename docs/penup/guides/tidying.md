@@ -51,7 +51,7 @@ Always drawing the nearest line isn't the shortest route there is, but it's quic
 `simplify`, `dedupe`, `join` and `order` are also functions. Each takes lines and returns new ones:
 
 ```js
-import { join, order } from "penup"
+import { join, order } from "@liamegan1/penup"
 
 const tidied = order(join(lines, 0.1), { home: [0, 297] })
 ```

@@ -53,7 +53,7 @@ Use millimetres for `width`, `height` and the `viewBox`, and put `mm` on the SVG
 Strokes aren't sorted to shorten the travel between them. [Penup](/penup/) does that, and writes the file for you:
 
 ```js
-import { plan } from "penup"
+import { plan } from "@liamegan1/penup"
 
 const plot = plan([{ name: "grid", lines: grid.strokeLines() }], { width: 210, height: 297 })
 plot.toSVG()

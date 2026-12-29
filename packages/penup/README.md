@@ -5,7 +5,7 @@ Get lines ready for a pen plotter. Penup cuts them to the page, removes ink draw
 It runs in Node and browsers, doesn't touch the DOM, and has no dependencies.
 
 ```js
-import { plan } from "penup"
+import { plan } from "@liamegan1/penup"
 
 const plot = plan(
   [
@@ -23,7 +23,7 @@ plot.layers[1].lines // the tidied lines
 ## Install
 
 ```sh
-npm install penup
+npm install @liamegan1/penup
 ```
 
 It ships as ES modules with TypeScript types.

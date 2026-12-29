@@ -1,0 +1,13 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "extends": [
+    "../typedoc.base.json"
+  ],
+  "name": "Penup",
+  "entryPoints": [
+    "../../packages/penup/src/index.js"
+  ],
+  "tsconfig": "../../packages/penup/tsconfig.json",
+  "out": "./api",
+  "docsRoot": "../"
+}

@@ -50,4 +50,11 @@ Use millimetres for `width`, `height` and the `viewBox`, and put `mm` on the SVG
 
 ## Order
 
-Strokes aren't sorted to shorten the travel between them. Run the file through a tool such as [vpype](https://vpype.readthedocs.io), with its `linesort` command, if that matters for your plotter.
+Strokes aren't sorted to shorten the travel between them. [Penup](/penup/) does that, and writes the file for you:
+
+```js
+import { plan } from "penup"
+
+const plot = plan([{ name: "grid", lines: grid.strokeLines() }], { width: 210, height: 297 })
+plot.toSVG()
+```

@@ -4,7 +4,14 @@
  */
 
 /**
- * @typedef {readonly Point[] | {readonly points: readonly Point[], readonly closed?: boolean}} LineInput
+ * @typedef {Object} LineLike
+ *   Any object with points. Anything else on it is ignored.
+ * @property {readonly Point[]} points The points in drawing order.
+ * @property {boolean} [closed=false] Whether the line returns to its first point.
+ */
+
+/**
+ * @typedef {readonly Point[] | Readonly<LineLike>} LineInput
  *   A line to draw: a list of points, or any object with `points` and maybe `closed`. Contourist's lines and SVGriddle's `strokeLines()` fit as they are.
  */
 
@@ -47,8 +54,10 @@
  */
 
 /**
- * @typedef {OrderOptions & {home?: Point}} OrderLinesOptions
- *   Options for {@link order}: those above, and `home`, where the pen starts. It's `[0, 0]` by default.
+ * @typedef {Object} OrderLinesOptions
+ *   Options for {@link order} on its own.
+ * @property {boolean} [rotateClosed=true] Whether a closed line can start at its point nearest the pen, rather than where it was drawn from.
+ * @property {Point} [home=[0, 0]] Where the pen starts.
  */
 
 /**
@@ -88,8 +97,9 @@
  */
 
 /**
- * @typedef {Object} LineStats
- *   What it takes to draw some lines.
+ * @typedef {Object} LayerStats
+ *   What it takes to draw one layer.
+ * @property {string} name The layer's name.
  * @property {number} lines How many lines, with a pen lift for each.
  * @property {number} points How many points they have.
  * @property {number} penDown Distance drawn.
@@ -98,8 +108,14 @@
  */
 
 /**
- * @typedef {LineStats & {layers: Array<LineStats & {name: string}>}} Stats
+ * @typedef {Object} Stats
  *   Totals for a plot, and the same for each layer.
+ * @property {number} lines How many lines, with a pen lift for each.
+ * @property {number} points How many points they have.
+ * @property {number} penDown Distance drawn.
+ * @property {number} penUp Distance travelled between lines, from home and back.
+ * @property {number} seconds A rough time. It ignores speeding up and slowing down, so many short lines take longer than it says.
+ * @property {LayerStats[]} layers One for each layer, in the same order.
  */
 
 /**

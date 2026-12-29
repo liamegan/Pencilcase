@@ -57,4 +57,3 @@ Until then, `cellAt()` finds the cell at any position, and `cell.neighbours()` t
 ## Outlines and plotting
 
 - **`grid.strokes(cells, { frame: false })`** leaves out the border around the page.
-- **`orderStrokes(strokes)`** reorders and flips strokes, so the pen travels less between them.

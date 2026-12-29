@@ -5,6 +5,7 @@
   "scripts": {
     "api": "pnpm run \"/^api:/\"",
     "api:contourist": "typedoc --options contourist/typedoc.json",
+    "api:penup": "typedoc --options penup/typedoc.json",
     "api:svgriddle": "typedoc --options svgriddle/typedoc.json",
     "dev": "pnpm run api && vitepress dev",
     "build": "pnpm run api && vitepress build",
@@ -12,6 +13,7 @@
   },
   "devDependencies": {
     "contourist": "workspace:^",
+    "penup": "workspace:^",
     "svgriddle": "workspace:^",
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.14.1",

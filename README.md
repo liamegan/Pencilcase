@@ -11,6 +11,7 @@ A monorepo of drawing utilities, built with [Vite](https://vite.dev) and [pnpm](
 
 - `packages/` holds libraries, which can be published to npm.
 - `apps/` is for tools and demos that use them.
+- `docs/` is the [documentation site](https://liamegan.github.io/Pencilcase/), with a section for each package.
 
 ## Development
 
@@ -19,13 +20,14 @@ You need the Node version in `.nvmrc`, and pnpm.
 ```sh
 pnpm install
 pnpm check        # type-check and test every package
-pnpm docs:build   # build every docs site
+pnpm docs:dev     # the docs site
+pnpm docs:build   # fails on undocumented exports and dead links
 ```
 
 To run a script in one package, filter by its name:
 
 ```sh
-pnpm --filter svgriddle docs:dev
+pnpm --filter svgriddle test:browser
 ```
 
 To use one package from another, depend on it with `"svgriddle": "workspace:^"`.

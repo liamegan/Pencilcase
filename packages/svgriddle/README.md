@@ -101,7 +101,7 @@ Each cell has an `id`, `area`, `bounds`, a `point` inside it, `path()`, `neighbo
 
 `options` needs a `width` and `height`, and takes a `margin`, `tolerance`, `maxPrimitives`, `maxVertices` and custom grid `types`.
 
-The [docs](docs/index.md) explain all of this with live examples. Run them with `pnpm docs:dev`.
+The [docs](https://liamegan.github.io/Pencilcase/svgriddle/) explain all of this with live examples.
 
 ## Development
 
@@ -110,9 +110,9 @@ SVGriddle lives in the [Pencilcase](https://github.com/liamegan/Pencilcase) mono
 ```sh
 pnpm check          # type-check, then test in Node
 pnpm test:browser   # the same tests in your browser
-pnpm docs:dev       # the docs site
-pnpm docs:build     # fails on undocumented exports and dead links
 ```
+
+The docs are in [`docs/svgriddle`](../../docs/svgriddle). Run them with `pnpm docs:dev` at the root.
 
 See the [root README](../../README.md#releases) for how to release it.
 

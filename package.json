@@ -13,7 +13,9 @@
   "scripts": {
     "check": "pnpm -r run check",
     "test": "pnpm -r run test",
-    "docs:build": "pnpm -r run docs:build",
+    "docs:dev": "pnpm --filter docs run dev",
+    "docs:build": "pnpm --filter docs run build",
+    "docs:preview": "pnpm --filter docs run preview",
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm install --lockfile-only",
     "release": "changeset publish"

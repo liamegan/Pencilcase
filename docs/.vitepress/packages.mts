@@ -1,0 +1,98 @@
+import type { DefaultTheme } from "vitepress"
+
+export type Package = {
+  /** Folder name, in both `packages/` and `docs/` */
+  name: string
+  title: string
+  description: string
+  /** Links are relative to the package's docs folder */
+  sidebar: DefaultTheme.SidebarItem[]
+}
+
+export const packages: Package[] = [
+  {
+    name: "contourist",
+    title: "Contourist",
+    description:
+      "Turn any shape into contour lines, waves, spirals and hatching, then draw letters, shapes and other lines along them.",
+    sidebar: [
+      {
+        text: "Getting started",
+        items: [
+          { text: "Introduction", link: "/" },
+          { text: "Installation", link: "/getting-started/installation" },
+          { text: "Your first drawing", link: "/getting-started/first-drawing" },
+        ],
+      },
+      {
+        text: "Making lines",
+        items: [
+          { text: "Shapes", link: "/lines/shapes" },
+          { text: "Kinds of line", link: "/lines/kinds" },
+          { text: "Waves and obstacles", link: "/lines/waves" },
+          { text: "Gaps, wobble and noise", link: "/lines/chaos" },
+        ],
+      },
+      {
+        text: "Drawing on lines",
+        items: [
+          { text: "Positions and normals", link: "/drawing/positions" },
+          { text: "Letters and shapes", link: "/drawing/placing" },
+          { text: "Bending artwork", link: "/drawing/warping" },
+          { text: "Broken lines", link: "/drawing/broken-lines" },
+        ],
+      },
+      {
+        text: "Guides",
+        items: [
+          { text: "Interactive apps", link: "/guides/interactive-apps" },
+          { text: "Pen plotting", link: "/guides/pen-plotting" },
+          { text: "Precision and speed", link: "/guides/precision" },
+        ],
+      },
+    ],
+  },
+  {
+    name: "svgriddle",
+    title: "SVGriddle",
+    description:
+      "Overlay grids and get every enclosed cell as SVG paths, with joined-up strokes for pen plotters.",
+    sidebar: [
+      {
+        text: "Getting started",
+        items: [
+          { text: "Introduction", link: "/" },
+          { text: "Installation", link: "/getting-started/installation" },
+          { text: "Your first grid", link: "/getting-started/first-grid" },
+        ],
+      },
+      {
+        text: "Grids",
+        items: [
+          { text: "Built-in grids", link: "/grids/built-in" },
+          { text: "Custom grids", link: "/grids/custom" },
+          { text: "Building controls", link: "/grids/controls" },
+        ],
+      },
+      {
+        text: "Cells",
+        items: [
+          { text: "Working with cells", link: "/cells/working-with-cells" },
+          { text: "Drawing inside cells", link: "/cells/drawing-inside" },
+        ],
+      },
+      {
+        text: "Guides",
+        items: [
+          { text: "Interactive apps", link: "/guides/interactive-apps" },
+          { text: "Pen plotting", link: "/guides/pen-plotting" },
+          { text: "Limits and precision", link: "/guides/limits" },
+        ],
+      },
+      {
+        text: "Project",
+        items: [{ text: "Roadmap", link: "/roadmap" }],
+      },
+    ],
+  },
+]

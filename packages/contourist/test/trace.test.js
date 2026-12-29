@@ -85,6 +85,19 @@ describe("line kinds and sides", () => {
     expect(lines.filter((l) => l.kind === "spiral")).toHaveLength(1)
   })
 
+  test("hatching can be very dense", () => {
+    // More strokes than a function can take as arguments, inside and out.
+    const square = fromPolygons([box(50, 50, 150, 150)])
+    const hatch = { spacing: 0.007 }
+    const terms = { ...page, spacing: 8, resolution: 200, draw: ["hatching"], hatch }
+    expect(trace(square, terms).lines.length).toBeGreaterThan(150_000)
+
+    const { lines } = trace(square, {
+      ...terms, hatch: {}, from: { stopAtWalls: false }, outside: { draw: ["hatching"], hatch },
+    })
+    expect(lines.filter((l) => l.side === "outside").length).toBeGreaterThan(150_000)
+  })
+
   test("a spiral never crosses itself", () => {
     // Simplifying can nudge a lap over the next one by a hair, just where they part.
     for (const s of [shape, fromPolygons([box(30, 40, 170, 150)])]) {

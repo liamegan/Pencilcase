@@ -93,7 +93,8 @@ const buildStrokes = (field, wave, deformed, grid, settings) => {
     ? buildWaves(deformed, wave.sources, walls, grid, settings)
     : buildRings(deformed, grid, settings)
 
-  /** @type {Stroke[]} */
+  // Lists of strokes, flattened at the end. Spreading a long one into push() overflows the stack.
+  /** @type {Stroke[][]} */
   const loose = []
   let last = rings[rings.length - 1]?.distance ?? 0
   if (outside && wave) {
@@ -104,20 +105,20 @@ const buildStrokes = (field, wave, deformed, grid, settings) => {
     // One clock for both, so inside and outside lines agree where they meet.
     last = Math.max(last, others[others.length - 1]?.distance ?? 0)
     if (outside.draw.includes("hatching"))
-      loose.push(...hatchStrokes(deformed.values, beyond, grid, others, terms, "outside"))
+      loose.push(hatchStrokes(deformed.values, beyond, grid, others, terms, "outside"))
     if (outside.draw.includes("rings"))
-      loose.push(...ringStrokes(others, grid, settings, { kind: "rings", side: "outside" }))
+      loose.push(ringStrokes(others, grid, settings, { kind: "rings", side: "outside" }))
   }
   if (draws("hatching"))
-    loose.push(...hatchStrokes(deformed.values, walls, grid, rings, settings, side))
-  if (draws("rings")) loose.push(...ringStrokes(rings, grid, settings, { kind: "rings", side }))
-  if (draws("spiral")) loose.push(...spiralStrokes(rings, grid, settings))
+    loose.push(hatchStrokes(deformed.values, walls, grid, rings, settings, side))
+  if (draws("rings")) loose.push(ringStrokes(rings, grid, settings, { kind: "rings", side }))
+  if (draws("spiral")) loose.push(spiralStrokes(rings, grid, settings))
 
-  /** @type {Stroke[]} */
+  /** @type {Stroke[][]} */
   const firm = []
   if (draws("outline")) {
     const outline = buildRings(field, grid, { ...settings, maxSteps: 1 })
-    firm.push(...ringStrokes(outline, grid, settings, { kind: "outline", side: "inside" }))
+    firm.push(ringStrokes(outline, grid, settings, { kind: "outline", side: "inside" }))
   }
   if (draws("skeleton") && field.max) {
     const lines = wave
@@ -125,10 +126,10 @@ const buildStrokes = (field, wave, deformed, grid, settings) => {
         ? seamLines(wave, deformed.values, grid, settings)
         : []
       : skeletonLines(field, deformed.values, grid, settings)
-    firm.push(...lines.map((points, i) => skeletonStroke(points, i, crosses ? "both" : "inside")))
+    firm.push(lines.map((points, i) => skeletonStroke(points, i, crosses ? "both" : "inside")))
   }
   const clock = Math.max(last, Number.EPSILON)
-  return [...applyChaos(trimStrokes(loose, clock, settings), clock, settings), ...firm]
+  return [...applyChaos(trimStrokes(loose.flat(), clock, settings), clock, settings), ...firm.flat()]
 }
 
 /**

@@ -1,0 +1,5 @@
+types
+docs/api
+docs/.vitepress/cache
+docs/.vitepress/dist
+examples/*.svg

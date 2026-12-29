@@ -4,6 +4,7 @@ A monorepo of drawing utilities, built with [Vite](https://vite.dev) and [pnpm](
 
 | Package | What it does |
 | --- | --- |
+| [`contourist`](packages/contourist) | Turn any shape into contour lines, waves, spirals and hatching, then draw letters, shapes and other lines along them. |
 | [`svgriddle`](packages/svgriddle) | Overlay grids and get every enclosed cell as SVG paths, with joined-up strokes for pen plotters. |
 
 ## Layout

@@ -1,0 +1,62 @@
+{
+  "name": "contourist",
+  "version": "0.0.0",
+  "description": "Turn any shape into contour lines, waves, spirals and hatching, then place letters, shapes and other lines along them. For SVG, canvas and pen plotters.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Liam Egan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liamegan/Pencilcase.git",
+    "directory": "packages/contourist"
+  },
+  "keywords": [
+    "svg",
+    "contour",
+    "distance-field",
+    "marching-squares",
+    "offset",
+    "generative-art",
+    "pen-plotter",
+    "plotter",
+    "text-on-path",
+    "geometry"
+  ],
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "types": "./types/index.d.ts",
+  "files": [
+    "src",
+    "types"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "check": "tsc --noEmit && pnpm test",
+    "types": "rm -rf types && tsc -p tsconfig.types.json",
+    "test": "vitest run",
+    "test:browser": "vitest --config vitest.browser.config.js",
+    "example": "node examples/node.js",
+    "docs:api": "typedoc --options docs/typedoc.json",
+    "docs:dev": "pnpm run docs:api && vitepress dev docs",
+    "docs:build": "pnpm run docs:api && vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "prepack": "pnpm run types"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/browser-preview": "^5.1.2",
+    "svgriddle": "workspace:^",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
+    "typedoc-vitepress-theme": "^1.1.4",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6",
+    "vitepress": "^1.6.4",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48"
+  }
+}

@@ -47,6 +47,7 @@ jobs:
       - name: Collect sites
         run: |
           mkdir site
+          cp -r packages/contourist/docs/.vitepress/dist site/contourist
           cp -r packages/svgriddle/docs/.vitepress/dist site/svgriddle
 
       - name: Upload site

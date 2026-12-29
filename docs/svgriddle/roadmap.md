@@ -2,6 +2,8 @@
 
 What might come after version 1. Nothing here is available yet, and the names may change. {.lead}
 
+For new packages, see the [Pencilcase roadmap](/roadmap).
+
 ## Combining cells
 
 - **`grid.merge(cells)`** joins cells into one `Shape`, without the lines between them. Use it to draw a clean silhouette, or to run artwork across several cells without a break at each line.

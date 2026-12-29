@@ -31,3 +31,5 @@ SVGriddle's cells are shapes, so Contourist can fill them. Here every cell of a 
 <Example src="contourist/cells" label="A grid where each cell is filled with its own rings" :height="300" />
 
 [See how it's done](/contourist/lines/shapes#from-svgriddle)
+
+More packages are planned, starting with one for pen plotting. See the [roadmap](/roadmap).

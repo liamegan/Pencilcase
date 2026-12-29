@@ -33,6 +33,7 @@ const sidebar: DefaultTheme.SidebarMulti = {
       items: [
         { text: "Overview", link: "/" },
         ...packages.map(({ name, title }) => ({ text: title, link: `/${name}/` })),
+        { text: "Roadmap", link: "/roadmap" },
       ],
     },
   ],
@@ -81,18 +82,21 @@ export default defineConfig({
   themeConfig: {
     logo: { src: "/logo.svg", alt: "" },
     siteTitle: "Pencilcase",
-    nav: packages.map(({ name, title }) => ({
-      text: title,
-      activeMatch: `^/${name}/`,
-      items: [
-        { text: "Docs", link: `/${name}/`, activeMatch: `^/${name}/(?!api/)` },
-        { text: "API", link: `/${name}/api/`, activeMatch: `^/${name}/api/` },
-        {
-          text: `v${readJson(`../../packages/${name}/package.json`).version}`,
-          link: `${repo}/tree/main/packages/${name}`,
-        },
-      ],
-    })),
+    nav: [
+      ...packages.map(({ name, title }) => ({
+        text: title,
+        activeMatch: `^/${name}/`,
+        items: [
+          { text: "Docs", link: `/${name}/`, activeMatch: `^/${name}/(?!api/)` },
+          { text: "API", link: `/${name}/api/`, activeMatch: `^/${name}/api/` },
+          {
+            text: `v${readJson(`../../packages/${name}/package.json`).version}`,
+            link: `${repo}/tree/main/packages/${name}`,
+          },
+        ],
+      })),
+      { text: "Roadmap", link: "/roadmap" },
+    ],
     sidebar,
     outline: { level: [2, 3], label: "On this page" },
     search: {

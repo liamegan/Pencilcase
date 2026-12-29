@@ -1,5 +1,5 @@
-# npm trusts this file by name to publish svgriddle. If you rename it, update
-# the trusted publisher on npm as well.
+# npm trusts this file by name to publish every package here. If you rename it,
+# update the trusted publisher of each one on npm as well.
 name: Release
 
 on:
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   release:
     # Forks can't publish, so don't let them try
-    if: github.repository == 'liamegan/SVGriddle'
+    if: github.repository == 'liamegan/Pencilcase'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -30,6 +30,9 @@ jobs:
           persist-credentials: false
 
       # npm advises against caching in release builds
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
@@ -37,20 +40,20 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
-      # npm 11.5.1+ (bundled with Node 24) exchanges the OIDC token for
-      # trusted publishing itself, so no NPM_TOKEN secret is needed
+      # pnpm exchanges the OIDC token for trusted publishing itself, so no
+      # NPM_TOKEN secret is needed
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Check
-        run: npm run check
+        run: pnpm check
 
       - name: Create release pull request or publish
         uses: changesets/action@v2
         with:
           github-token: ${{ github.token }}
-          version-script: npm run version-packages
-          publish-script: npm run release
+          version-script: pnpm version-packages
+          publish-script: pnpm release
           commit-message: 'chore: release packages'
           pr-title: 'chore: release packages'
           create-github-releases: true

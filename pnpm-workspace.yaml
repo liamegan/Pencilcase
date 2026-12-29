@@ -1,3 +1,7 @@
 packages:
   - packages/*
   - apps/*
+
+# esbuild's install script only speeds up its CLI, so it isn't needed.
+allowBuilds:
+  esbuild: false

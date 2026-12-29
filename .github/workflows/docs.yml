@@ -17,8 +17,8 @@ concurrency:
 
 jobs:
   build:
-    # Forks have no Pages site to deploy to
-    if: github.repository == 'liamegan/SVGriddle'
+    # Forks have no Pages site to deploy to, and nor does a private repo on the free plan
+    if: github.repository == 'liamegan/Pencilcase' && !github.event.repository.private
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -28,22 +28,31 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
-          cache: 'npm'
+          cache: 'pnpm'
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build docs
-        run: npm run docs:build
+        run: pnpm docs:build
+
+      # Each package's docs get a folder: liamegan.github.io/Pencilcase/<package>/
+      - name: Collect sites
+        run: |
+          mkdir site
+          cp -r packages/svgriddle/docs/.vitepress/dist site/svgriddle
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v5
         with:
-          path: docs/.vitepress/dist
+          path: site
 
   deploy:
     needs: build

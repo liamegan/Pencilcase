@@ -42,7 +42,7 @@ writeFileSync(
 )
 ```
 
-[examples/node.js](examples/node.js) is a longer version. Run it with `npm run example`.
+[examples/node.js](examples/node.js) is a longer version. Run it with `pnpm example`.
 
 ## Clickable cells in a browser
 
@@ -84,7 +84,7 @@ This page needs no build step. The import map tells the browser where to find bo
 </script>
 ```
 
-[examples/browser](examples/browser/index.html) is the same page set up to run from this repo. Run `npx vite`, then open `/examples/browser/`.
+[examples/browser](examples/browser/index.html) is the same page set up to run from this repo. In this folder, run `pnpm exec vite`, then open `/examples/browser/`.
 
 ## API
 
@@ -101,21 +101,20 @@ Each cell has an `id`, `area`, `bounds`, a `point` inside it, `path()`, `neighbo
 
 `options` needs a `width` and `height`, and takes a `margin`, `tolerance`, `maxPrimitives`, `maxVertices` and custom grid `types`.
 
-The [docs](docs/index.md) explain all of this with live examples. Run them with `npm run docs:dev`.
+The [docs](docs/index.md) explain all of this with live examples. Run them with `pnpm docs:dev`.
 
 ## Development
 
+SVGriddle lives in the [Pencilcase](https://github.com/liamegan/Pencilcase) monorepo. Run `pnpm install` at its root, then in this folder:
+
 ```sh
-npm install
-npm run check          # type-check, then test in Node
-npm run test:browser   # the same tests in your browser
-npm run docs:dev       # the docs site
-npm run docs:build     # fails on undocumented exports and dead links
+pnpm check          # type-check, then test in Node
+pnpm test:browser   # the same tests in your browser
+pnpm docs:dev       # the docs site
+pnpm docs:build     # fails on undocumented exports and dead links
 ```
 
-### Releases
-
-Run `npm run changeset` in any PR that changes the library, and commit the file it makes. Once that lands on `main`, a "chore: release packages" PR opens. Merging it publishes to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers), so there are no tokens to manage.
+See the [root README](../../README.md#releases) for how to release it.
 
 ## Licence
 

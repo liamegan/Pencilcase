@@ -3,8 +3,8 @@
 The documentation site, built with [VitePress](https://vitepress.dev) and set up like the [wtc-gl docs](https://github.com/wethegit/wtc-gl/tree/master/packages/docs).
 
 ```sh
-npm run docs:dev      # from the repo root: API pages, then the dev server
-npm run docs:build    # fails on an undocumented export or a dead link
+pnpm docs:dev      # from packages/svgriddle: API pages, then the dev server
+pnpm docs:build    # fails on an undocumented export or a dead link
 ```
 
 - Guides are Markdown pages in the section folders. The sidebar is in `.vitepress/config.mts`.

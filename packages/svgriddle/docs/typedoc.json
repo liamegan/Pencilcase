@@ -17,7 +17,7 @@
   "excludeInternal": true,
   "disableSources": false,
   "gitRevision": "main",
-  "sourceLinkTemplate": "https://github.com/liamegan/SVGriddle/blob/{gitRevision}/{path}#L{line}",
+  "sourceLinkTemplate": "https://github.com/liamegan/Pencilcase/blob/{gitRevision}/{path}#L{line}",
   "outputFileStrategy": "members",
   "entryFileName": "index",
   "hidePageHeader": true,

@@ -23,6 +23,23 @@ const small = grid.cells.filter((cell) => cell.area < 40)
 grid.strokes(small)
 ```
 
+## Get points instead
+
+`strokeLines()` returns the same strokes as points, for code that works on points rather than paths. Each has its `points`, and `closed` says whether it returns to the first one:
+
+```js
+for (const { points, closed } of grid.strokeLines()) {
+  // points is [[x, y], [x, y], …]
+}
+```
+
+Arcs become short straight lines that stray from the curve by at most 0.1. Pass a smaller `flatness` for smoother curves, after the cells:
+
+```js
+grid.strokeLines(small, 0.02)
+grid.strokeLines(undefined, 0.02) // every line
+```
+
 ## Set the size
 
 Use millimetres for `width`, `height` and the `viewBox`, and put `mm` on the SVG's size:

@@ -141,6 +141,13 @@
  */
 
 /**
+ * @typedef {Object} StrokeLine
+ *   One pen stroke, as points.
+ * @property {Array<[number, number]>} points The points in drawing order. A closed stroke doesn't repeat its first point at the end.
+ * @property {boolean} closed Whether the stroke returns to its first point.
+ */
+
+/**
  * @typedef {Object} CombinedGrid
  *   Grids overlaid into one set of cells.
  * @property {Cell[]} cells Every enclosed region.
@@ -148,6 +155,7 @@
  * @property {(x: number, y: number) => Cell | null} cellAt The cell at a point, or null when it's off the page or in the margin.
  * @property {() => string} path SVG path data for every line, page edges included. Best for showing the grid on screen.
  * @property {(cells?: Iterable<Cell>) => string[]} strokes The lines joined into long strokes for a pen plotter, one path data string each. No line is drawn twice. Pass cells to get only their edges.
+ * @property {(cells?: Iterable<Cell>, flatness?: number) => StrokeLine[]} strokeLines The same strokes as lists of points, for code that works on points. Arcs become straight lines that stray from the curve by at most `flatness`, 0.1 by default.
  */
 
 export { combine, gridPath } from "./combine.js"

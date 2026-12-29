@@ -86,6 +86,19 @@ const loopPoints = ({ vertices, edges }, loop, flatness) => {
 }
 
 /**
+ * One pen stroke as points, with arcs flattened.
+ * @type {(arrangement: Arrangement, chain: Loop, flatness: number) => import("./index.js").StrokeLine}
+ */
+const chainLine = (arrangement, chain, flatness) => {
+  const { vertices, edges } = arrangement
+  const points = loopPoints(arrangement, chain, flatness)
+  const end = endOf(edges, chain[chain.length - 1])
+  const closed = end === startOf(edges, chain[0])
+  if (!closed) points.push([vertices[end].x, vertices[end].y])
+  return { points, closed }
+}
+
+/**
  * Joins edges into as few pen strokes as practical, going straight on at
  * junctions where possible. Every edge is used exactly once.
  * @param {Arrangement} arrangement
@@ -133,4 +146,4 @@ const chainEdges = ({ edges }, edgeIds) => {
   return chains
 }
 
-export { primitivesPath, halfEdgesPath, loopPoints, chainEdges }
+export { primitivesPath, halfEdgesPath, loopPoints, chainLine, chainEdges }

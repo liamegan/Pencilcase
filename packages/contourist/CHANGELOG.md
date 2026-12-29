@@ -1,5 +1,11 @@
 # contourist
 
+## 0.1.1
+
+### Patch Changes
+
+- [#10](https://github.com/liamegan/Pencilcase/pull/10) [`02c36b3`](https://github.com/liamegan/Pencilcase/commit/02c36b3b5cc5692836239b0c607afb4439a14e5e) Thanks [@liamegan](https://github.com/liamegan)! - Fix "Maximum call stack size exceeded" when hatching is very dense.
+
 ## 0.1.0
 
 ### Minor Changes

@@ -22,7 +22,7 @@ writeFileSync("drawing.svg", drawing.toSVG({ unit: "mm", strokeWidth: 0.3 }))
 Lines aren't sorted to shorten the travel between them. [Penup](/penup/) does that, and writes the file for you:
 
 ```js
-import { plan } from "penup"
+import { plan } from "@liamegan1/penup"
 
 const plot = plan([{ name: "drawing", lines: drawing.lines }], { width: 210, height: 297 })
 plot.toSVG()

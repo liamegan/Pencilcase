@@ -7,15 +7,15 @@ Install Penup from npm, or load it straight into a page. {.lead}
 ::: code-group
 
 ```sh [npm]
-npm install penup
+npm install @liamegan1/penup
 ```
 
 ```sh [pnpm]
-pnpm add penup
+pnpm add @liamegan1/penup
 ```
 
 ```sh [yarn]
-yarn add penup
+yarn add @liamegan1/penup
 ```
 
 :::
@@ -23,7 +23,7 @@ yarn add penup
 Everything is a named export:
 
 ```js
-import { plan } from "penup"
+import { plan } from "@liamegan1/penup"
 ```
 
 It ships as ES modules with TypeScript types, runs in Node and every current browser, and has no dependencies.
@@ -32,6 +32,6 @@ It ships as ES modules with TypeScript types, runs in Node and every current bro
 
 ```html
 <script type="module">
-  import { plan } from "https://cdn.jsdelivr.net/npm/penup@0/src/index.js"
+  import { plan } from "https://cdn.jsdelivr.net/npm/@liamegan1/penup@0/src/index.js"
 </script>
 ```

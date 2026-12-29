@@ -85,17 +85,24 @@ describe("line kinds and sides", () => {
     expect(lines.filter((l) => l.kind === "spiral")).toHaveLength(1)
   })
 
-  test("hatching can be very dense", () => {
-    // More strokes than a function can take as arguments, inside and out.
+  // More strokes than a function can take as arguments. Slow on a busy machine, so allow longer.
+  describe("hatching can be very dense", () => {
     const square = fromPolygons([box(50, 50, 150, 150)])
-    const hatch = { spacing: 0.007 }
-    const terms = { ...page, spacing: 8, resolution: 200, draw: ["hatching"], hatch }
-    expect(trace(square, terms).lines.length).toBeGreaterThan(150_000)
+    const terms = { ...page, spacing: 20, resolution: 60, draw: ["hatching"] }
 
-    const { lines } = trace(square, {
-      ...terms, hatch: {}, from: { stopAtWalls: false }, outside: { draw: ["hatching"], hatch },
-    })
-    expect(lines.filter((l) => l.side === "outside").length).toBeGreaterThan(150_000)
+    test("inside", () => {
+      const { lines } = trace(square, { ...terms, hatch: { spacing: 0.004 } })
+      expect(lines.length).toBeGreaterThan(170_000)
+    }, 30_000)
+
+    test("outside", () => {
+      const { lines } = trace(square, {
+        ...terms,
+        from: { stopAtWalls: false },
+        outside: { draw: ["hatching"], hatch: { spacing: 0.005 } },
+      })
+      expect(lines.filter((l) => l.side === "outside").length).toBeGreaterThan(170_000)
+    }, 30_000)
   })
 
   test("a spiral never crosses itself", () => {

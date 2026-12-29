@@ -23,7 +23,7 @@ const circles = Array.from({ length: 40 }, (_, i) => ({
 [`plan`](/penup/api/functions/plan) takes a list of layers, one for each pen, and the page:
 
 ```js
-import { plan } from "penup"
+import { plan } from "@liamegan1/penup"
 
 const plot = plan([{ name: "circles", lines: circles }], {
   width: 148,

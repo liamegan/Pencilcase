@@ -54,21 +54,27 @@ const readPoints = (name, line) => {
 }
 
 /**
- * Copies lines into plain ones. Lines with fewer than two points draw nothing, and are
- * dropped.
+ * Copies a line into a plain one, or gives null if it has fewer than two points, as that
+ * draws nothing.
+ * @type {(name: string, line: any) => Line | null}
+ */
+const readLine = (name, line) => {
+  const points = readPoints(name, line)
+  const closed = !Array.isArray(line) && !!line.closed
+  if (closed) dropRepeat(points)
+  // A closed line all in one place is a dot, which a pen can still draw.
+  if (closed && points.length === 1) points.push([...points[0]])
+  return points.length > 1 ? { points, closed: closed && points.length > 2 } : null
+}
+
+/**
+ * Copies lines into plain ones, and drops those that draw nothing.
  * @type {(name: string, lines: unknown) => Line[]}
  */
 const readLines = (name, lines) => {
   if (typeof lines === "string" || typeof (/** @type {any} */ (lines)?.[Symbol.iterator]) !== "function")
     throw new TypeError(`${name} must be a list of lines.`)
-  return [.../** @type {Iterable<any>} */ (lines)].flatMap((line, i) => {
-    const points = readPoints(`${name}[${i}]`, line)
-    const closed = !Array.isArray(line) && !!line.closed
-    if (closed) dropRepeat(points)
-    // A closed line all in one place is a dot, which a pen can still draw.
-    if (closed && points.length === 1) points.push([...points[0]])
-    return points.length > 1 ? [{ points, closed: closed && points.length > 2 }] : []
-  })
+  return [.../** @type {Iterable<any>} */ (lines)].flatMap((line, i) => readLine(`${name}[${i}]`, line) ?? [])
 }
 
-export { between, distance, dropRepeat, isPoint, lengthOf, readLines, readPoints, same }
+export { between, distance, dropRepeat, isPoint, lengthOf, readLine, readLines, readPoints, same }

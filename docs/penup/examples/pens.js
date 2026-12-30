@@ -1,7 +1,8 @@
+import { draw } from "@liamegan1/easel"
 import { fromPolygons, trace } from "contourist"
 import { plan } from "@liamegan1/penup"
 import { combine, polar, square } from "svgriddle"
-import { addCheckbox, pathOf } from "./draw.js"
+import { addCheckbox } from "./draw.js"
 
 const page = { width: 160, height: 100, margin: 6 }
 const grid = combine([square({ cellWidth: 25, cellHeight: 25 }), polar({ spokes: 8, spacing: 20 })], page)
@@ -29,24 +30,19 @@ const plot = plan(
 )
 
 export default (svg, controls) => {
-  svg.setAttribute("viewBox", `0 0 ${page.width} ${page.height}`)
   const hidden = new Set()
 
-  const draw = () => {
-    svg.innerHTML = plot.layers
-      .filter(({ name }) => !hidden.has(name))
-      .map(
-        ({ stroke, strokeWidth, lines }) =>
-          `<path d="${lines.map(pathOf).join("")}" stroke="${stroke}" stroke-width="${strokeWidth}" />`
-      )
-      .join("")
+  const redraw = () => {
+    // Penup's layers are ready for Easel as they are.
+    const shown = plot.layers.filter(({ name }) => !hidden.has(name))
+    draw(svg, shown, page)
   }
   for (const { name } of plot.layers) {
     addCheckbox(controls, name, (on) => {
       if (on) hidden.delete(name)
       else hidden.add(name)
-      draw()
+      redraw()
     })
   }
-  draw()
+  redraw()
 }

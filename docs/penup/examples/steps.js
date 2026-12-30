@@ -6,7 +6,6 @@ const page = { width: 160, height: 100, margin: 6 }
 const layers = [{ lines: hexagons(160, 100, 11) }]
 
 export default (svg, controls) => {
-  svg.setAttribute("viewBox", `0 0 ${page.width} ${page.height}`)
   const output = document.createElement("output")
   // `undefined` leaves a step at its default, and `false` turns it off.
   const steps = {}
@@ -14,7 +13,7 @@ export default (svg, controls) => {
   const draw = () => {
     const plot = plan(layers, { ...page, ...steps })
     const { lines, points, seconds } = plot.stats()
-    drawTravel(svg, plot.layers[0].lines)
+    drawTravel(svg, plot.layers[0].lines, page)
     output.textContent = `${lines} lines, ${points} points, about ${Math.round(seconds)} seconds`
   }
   for (const step of ["margin", "simplify", "dedupe", "join", "order"]) {

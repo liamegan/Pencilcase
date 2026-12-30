@@ -1,6 +1,6 @@
+import { draw } from "@liamegan1/easel"
 import { write } from "@liamegan1/lettering"
 import { fromPolygons, trace } from "contourist"
-import { pathOf } from "./path.js"
 
 const page = { width: 160, height: 100 }
 const blob = Array.from({ length: 180 }, (_, i) => {
@@ -22,6 +22,5 @@ const lines = rings.flatMap((ring) =>
 )
 
 export default (svg) => {
-  svg.setAttribute("viewBox", `0 0 ${page.width} ${page.height}`)
-  svg.innerHTML = `<path d="${lines.map(pathOf).join("")}" stroke="var(--line)" stroke-width="0.35" />`
+  draw(svg, [{ lines, stroke: "var(--line)", strokeWidth: 0.35 }], page)
 }

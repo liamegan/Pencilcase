@@ -1,7 +1,7 @@
 import { clip, hatch } from "@liamegan1/cutout"
+import { draw } from "@liamegan1/easel"
 import { fromPolygons, trace } from "contourist"
 import { combine, polar, square } from "svgriddle"
-import { pathOf } from "./shape.js"
 
 const page = { width: 160, height: 100 }
 const grid = combine([square({ cellWidth: 25, cellHeight: 25 }), polar({ spokes: 8, spacing: 20 })], {
@@ -28,9 +28,13 @@ const others = grid.cells.filter(({ id }) => id % 3 === 1)
 const contours = clip(waves.lines, others.flatMap((cell) => cell.polygons()))
 
 export default (svg) => {
-  svg.setAttribute("viewBox", `0 0 ${page.width} ${page.height}`)
-  const draw = (lines, colour) =>
-    `<path d="${lines.map(pathOf).join("")}" stroke="${colour}" stroke-width="0.35" />`
-  svg.innerHTML =
-    draw(grid.strokeLines(), "var(--line)") + draw(hatched, "var(--line)") + draw(contours, "var(--accent)")
+  draw(
+    svg,
+    [
+      { lines: grid.strokeLines(), stroke: "var(--line)", strokeWidth: 0.35 },
+      { lines: hatched, stroke: "var(--line)", strokeWidth: 0.35 },
+      { lines: contours, stroke: "var(--accent)", strokeWidth: 0.35 },
+    ],
+    page
+  )
 }

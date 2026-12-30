@@ -26,13 +26,13 @@ const plot = plan([{ name: "title", lines: title.lines }], { width: 210, height:
 writeFileSync("title.svg", plot.toSVG())
 ```
 
-To show them on a page instead, make a path from each:
+To show them on a page instead, use [Easel](/easel/):
 
 ```js
-const paths = title.lines.map(({ points, closed }) => `<path d="M${points.join("L")}${closed ? "Z" : ""}" />`)
-```
+import { draw } from "@liamegan1/easel"
 
-Give the paths a stroke and no fill.
+draw(document.querySelector("svg"), [{ lines: title.lines }], { width: 210, height: 297 })
+```
 
 ## Make it fit
 

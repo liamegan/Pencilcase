@@ -1,0 +1,57 @@
+{
+  "name": "@liamegan1/easel",
+  "version": "0.0.0",
+  "description": "Draw lines as SVG, straight into a page or as a file, from points or path data.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Liam Egan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liamegan/Pencilcase.git",
+    "directory": "packages/easel"
+  },
+  "keywords": [
+    "svg",
+    "render",
+    "draw",
+    "path",
+    "polyline",
+    "generative-art",
+    "creative-coding"
+  ],
+  "exports": "./src/index.js",
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./types/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "types": "./types/index.d.ts"
+  },
+  "files": [
+    "dist",
+    "types"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "check": "tsc --noEmit && pnpm test",
+    "build": "node ../../scripts/build.js",
+    "test": "vitest run",
+    "test:browser": "vitest --config vitest.browser.config.js",
+    "example": "node examples/node.js",
+    "prepack": "pnpm run build"
+  },
+  "devDependencies": {
+    "@liamegan1/cutout": "workspace:^",
+    "@liamegan1/lettering": "workspace:^",
+    "@liamegan1/penup": "workspace:^",
+    "@liamegan1/shared": "workspace:^",
+    "@vitest/browser-preview": "^5.1.2",
+    "contourist": "workspace:^",
+    "svgriddle": "workspace:^",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

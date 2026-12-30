@@ -1,0 +1,13 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "extends": [
+    "../typedoc.base.json"
+  ],
+  "name": "Flowlines",
+  "entryPoints": [
+    "../../packages/flowlines/src/index.js"
+  ],
+  "tsconfig": "../../packages/flowlines/tsconfig.json",
+  "out": "./api",
+  "docsRoot": "../"
+}

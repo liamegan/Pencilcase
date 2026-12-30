@@ -99,6 +99,32 @@ export const packages: Package[] = [
     ],
   },
   {
+    name: "flowlines",
+    title: "Flowlines",
+    description:
+      "Fill a shape with evenly spaced lines that follow noise or any field, and bend round obstacles.",
+    sidebar: [
+      {
+        text: "Getting started",
+        items: [
+          { text: "Introduction", link: "/" },
+          { text: "Installation", link: "/getting-started/installation" },
+          { text: "Your first flow", link: "/getting-started/first-flow" },
+          { text: "The functions", link: "/getting-started/functions" },
+        ],
+      },
+      {
+        text: "Guides",
+        items: [
+          { text: "Fields", link: "/guides/fields" },
+          { text: "Your own noise", link: "/guides/noise" },
+          { text: "Spacing", link: "/guides/spacing" },
+          { text: "Obstacles", link: "/guides/obstacles" },
+        ],
+      },
+    ],
+  },
+  {
     name: "lettering",
     title: "Lettering",
     description: "Write text as single pen strokes, as plain points for pen plotters, laser cutters and SVG.",

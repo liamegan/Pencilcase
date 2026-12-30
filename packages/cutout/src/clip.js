@@ -1,6 +1,5 @@
-import { between, checkNotNegative, fill, lengthOf, readLines } from "@liamegan1/shared"
-import { Edges } from "./edges.js"
-import { readShape } from "./lines.js"
+import { Edges, checkNotNegative, fill, readLines, readShape } from "@liamegan1/shared"
+import { cutLine } from "./cut-line.js"
 
 /**
  * @typedef {import("./index.js").ClipOptions} ClipOptions
@@ -8,60 +7,6 @@ import { readShape } from "./lines.js"
  * @typedef {import("./index.js").LineInput} LineInput
  * @typedef {import("./index.js").Shape} Shape
  */
-
-/**
- * The parts of a line on one side of a shape's edge. A line that's all on that side is
- * returned as it is.
- * @type {(line: Line, edges: Edges, inside: boolean, minLength: number) => Line[]}
- */
-const cutLine = (line, edges, inside, minLength) => {
-  const { points, closed } = line
-  const around = closed ? [...points, points[0]] : points
-  /** @type {import("./lines.js").Loop[]} */
-  const pieces = []
-  /** @type {import("./lines.js").Loop | null} */
-  let piece = null
-  let startKept = false
-  let first = true
-  let whole = true
-
-  for (let i = 1; i < around.length; i++) {
-    const [a, b] = [around[i - 1], around[i]]
-    if (a[0] === b[0] && a[1] === b[1]) continue
-    const cuts = edges.cuts(a, b)
-    // Where the part being kept ends. It's only added once it does, so a crossing that
-    // changes nothing leaves no point behind.
-    let end = 0
-    for (let k = 1; k < cuts.length; k++) {
-      const middle = between(a, b, (cuts[k - 1] + cuts[k]) / 2)
-      const keep = edges.contains(middle[0], middle[1]) === inside
-      if (first) startKept = keep
-      first = false
-      if (keep) {
-        if (!piece) pieces.push((piece = [between(a, b, cuts[k - 1])]))
-        end = cuts[k]
-      } else {
-        if (piece && end) piece.push(between(a, b, end))
-        piece = null
-        end = 0
-        whole = false
-      }
-    }
-    if (piece && end) piece.push(between(a, b, end))
-  }
-
-  if (whole) return first ? [] : [line]
-  // A closed line that was being kept at its start was cut there too, so join it back up.
-  if (closed && startKept && piece && pieces.length > 1) {
-    const last = /** @type {import("./lines.js").Loop} */ (pieces.pop())
-    pieces[0] = [...last, ...pieces[0].slice(1)]
-  }
-  // Lines that only touch a corner can leave specks behind.
-  const least = Math.max(minLength, edges.slack * 8)
-  return pieces
-    .filter((points) => lengthOf(points) >= least)
-    .map((points) => ({ points, closed: false }))
-}
 
 /**
  * Cuts lines where they cross the edge of a shape, and keeps the parts inside it or
@@ -83,4 +28,4 @@ const clip = (lines, shape, options) => {
   return given.flatMap((line) => cutLine(line, edges, keep === "inside", minLength))
 }
 
-export { clip, cutLine }
+export { clip }

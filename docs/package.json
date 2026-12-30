@@ -7,6 +7,7 @@
     "api:contourist": "typedoc --options contourist/typedoc.json",
     "api:cutout": "typedoc --options cutout/typedoc.json",
     "api:easel": "typedoc --options easel/typedoc.json",
+    "api:flowlines": "typedoc --options flowlines/typedoc.json",
     "api:lettering": "typedoc --options lettering/typedoc.json",
     "api:penup": "typedoc --options penup/typedoc.json",
     "api:svgriddle": "typedoc --options svgriddle/typedoc.json",
@@ -17,6 +18,7 @@
   "devDependencies": {
     "@liamegan1/cutout": "workspace:^",
     "@liamegan1/easel": "workspace:^",
+    "@liamegan1/flowlines": "workspace:^",
     "@liamegan1/lettering": "workspace:^",
     "@liamegan1/penup": "workspace:^",
     "contourist": "workspace:^",

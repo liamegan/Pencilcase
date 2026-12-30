@@ -10,7 +10,9 @@ export {
   checkWhole,
   fill,
 } from "./checks.js"
+export { Edges } from "./edges.js"
 export { between, distance, dropRepeat, isPoint, lengthOf, readLine, readLines, readPoints, same } from "./lines.js"
 export { hash, noise } from "./noise.js"
+export { readShape } from "./shape.js"
 export { segmentDistanceSq, simplifyLine, simplifyLoop } from "./simplify.js"
 export { attributesOf, escape, pathOf } from "./svg.js"

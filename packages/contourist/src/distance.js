@@ -1,4 +1,5 @@
-import { segmentsAt, segmentDistanceSq } from "./contour.js"
+import { segmentDistanceSq } from "@liamegan1/shared"
+import { segmentsAt } from "./contour.js"
 
 /**
  * @typedef {import("./grid.js").Grid} Grid

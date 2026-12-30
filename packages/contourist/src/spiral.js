@@ -1,4 +1,4 @@
-import { simplifyLine } from "./contour.js"
+import { simplifyLine } from "@liamegan1/shared"
 import { deepestOf } from "./rings.js"
 import { makeTwist } from "./twist.js"
 

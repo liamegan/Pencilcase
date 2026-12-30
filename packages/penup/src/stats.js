@@ -1,5 +1,5 @@
+import { checkNotNegative, checkPositive, fill } from "@liamegan1/shared"
 import { lengthOf } from "./lines.js"
-import { checkNotNegative, checkPositive, fill } from "./options.js"
 import { travelOf } from "./order.js"
 
 /**

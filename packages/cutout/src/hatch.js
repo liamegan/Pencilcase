@@ -1,7 +1,7 @@
+import { checkNotNegative, checkNumber, checkPositive, fill, isPoint } from "@liamegan1/shared"
 import { cutLine } from "./clip.js"
 import { Edges } from "./edges.js"
-import { isPoint, readShape } from "./lines.js"
-import { checkNotNegative, checkNumber, checkPositive, fill } from "./options.js"
+import { readShape } from "./lines.js"
 
 /**
  * @typedef {import("./index.js").HatchOptions} HatchOptions

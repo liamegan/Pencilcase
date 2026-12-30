@@ -1,4 +1,4 @@
-import { noise as noiseAt } from "./noise.js"
+import { noise as noiseAt } from "@liamegan1/shared"
 
 /**
  * @typedef {import("./grid.js").Grid} Grid

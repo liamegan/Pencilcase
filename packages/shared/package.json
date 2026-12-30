@@ -1,0 +1,19 @@
+{
+  "name": "@liamegan1/shared",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Code the other packages share. It's never published: each package is built with its own copy of what it uses.",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./src/index.js",
+  "sideEffects": false,
+  "scripts": {
+    "check": "tsc --noEmit && pnpm test",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

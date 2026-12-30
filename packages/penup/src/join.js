@@ -1,5 +1,6 @@
-import { distance, endOf, readLines, same, startOf } from "./lines.js"
-import { DEFAULTS, checkNotNegative } from "./options.js"
+import { checkNotNegative, distance, readLines, same } from "@liamegan1/shared"
+import { endOf, startOf } from "./lines.js"
+import { DEFAULTS } from "./options.js"
 import { PointGrid } from "./point-grid.js"
 
 /**

@@ -1,5 +1,4 @@
-import { simplifyLine } from "./contour.js"
-import { hash, noise } from "./noise.js"
+import { hash, noise, simplifyLine } from "@liamegan1/shared"
 import { isLoop, unrolled } from "./trim.js"
 
 /**

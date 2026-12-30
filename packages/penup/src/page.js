@@ -1,3 +1,5 @@
+import { between } from "@liamegan1/shared"
+
 /** @typedef {import("./index.js").Line} Line */
 /** @typedef {{x0: number, y0: number, x1: number, y1: number}} Box */
 
@@ -31,9 +33,6 @@ const inside = ([ax, ay], [bx, by], { x0, y0, x1, y1 }) => {
   }
   return from <= to ? [from, to] : null
 }
-
-/** @type {(a: number[], b: number[], t: number) => [number, number]} */
-const between = ([ax, ay], [bx, by], t) => [ax + (bx - ax) * t, ay + (by - ay) * t]
 
 /**
  * Cuts off whatever is outside the page, less its margin. A line that leaves and comes

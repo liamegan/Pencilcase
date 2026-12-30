@@ -13,6 +13,7 @@
   "scripts": {
     "check": "pnpm -r run check",
     "test": "pnpm -r run test",
+    "check:published": "node scripts/check-published.js",
     "docs:dev": "pnpm --filter docs run dev",
     "docs:build": "pnpm --filter docs run build",
     "docs:preview": "pnpm --filter docs run preview",
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@changesets/changelog-github": "^2.0.1",
-    "@changesets/cli": "^3.2.0"
+    "@changesets/cli": "^3.2.0",
+    "vite": "^8.4.6"
   }
 }

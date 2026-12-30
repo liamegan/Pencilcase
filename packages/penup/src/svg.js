@@ -1,21 +1,9 @@
-import { checkNumber, checkText, fill } from "./options.js"
+import { attributesOf, checkNumber, checkText, escape, fill, pathOf } from "@liamegan1/shared"
 
 /**
  * @typedef {import("./index.js").Layer} Layer
  * @typedef {import("./index.js").SVGOptions} SVGOptions
  */
-
-/** @type {Record<string, string>} */
-const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }
-
-/** @type {(value: string | number) => string} */
-const escape = (value) => String(value).replace(/[&<>"]/g, (c) => ESCAPES[c])
-
-/** @type {(attributes: Record<string, string | number>) => string} */
-const attributesOf = (attributes) =>
-  Object.entries(attributes)
-    .map(([name, value]) => ` ${name}="${escape(value)}"`)
-    .join("")
 
 /**
  * A whole SVG file. Each layer is an Inkscape layer labelled with its number, which
@@ -37,13 +25,6 @@ const plotSVG = (layers, { width, height, unit }, options) => {
   )
   for (const [name, value] of Object.entries({ title, description, background }))
     checkText(name, value)
-
-  // Adding 0 turns -0 into 0.
-  /** @type {(v: number) => number} */
-  const n = (v) => Number(v.toFixed(decimals)) + 0
-  /** @type {(line: import("./index.js").Line) => string} */
-  const pathOf = ({ points, closed }) =>
-    `M${points.map(([x, y]) => `${n(x)} ${n(y)}`).join("L")}${closed ? "Z" : ""}`
 
   /** @type {Record<string, string>} */
   const size = unit ? { width: `${width}${unit}`, height: `${height}${unit}` } : {}
@@ -69,7 +50,7 @@ const plotSVG = (layers, { width, height, unit }, options) => {
       "stroke-linejoin": "round",
     })
     parts.push(`<g${group}>`)
-    for (const line of lines) parts.push(`<path d="${pathOf(line)}"/>`)
+    for (const line of lines) parts.push(`<path d="${pathOf(line, decimals)}"/>`)
     parts.push("</g>")
   })
   return `${parts.join("\n")}\n</svg>\n`

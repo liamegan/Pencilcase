@@ -12,7 +12,9 @@ A monorepo of drawing utilities, built with [Vite](https://vite.dev) and [pnpm](
 
 ## Layout
 
-- `packages/` holds libraries, which can be published to npm.
+- `packages/` holds libraries, which are published to npm. The exception is `packages/shared`.
+- `packages/shared` holds code that several of them use. It's never published: each one is built with its own copy of what it needs.
+- `scripts/` builds packages for npm, and checks the result.
 - `apps/` is for tools and demos that use them.
 - `docs/` is the [documentation site](https://liamegan.github.io/Pencilcase/), with a section for each package.
 
@@ -33,11 +35,17 @@ To run a script in one package, filter by its name:
 pnpm --filter svgriddle test:browser
 ```
 
+Packages run straight from `src/` here, so there's nothing to build while you work. Publishing builds each one into a single file. To check that every package installs and loads as it would from npm:
+
+```sh
+pnpm check:published
+```
+
 To use one package from another, depend on it with `"svgriddle": "workspace:^"`.
 
 ## Releases
 
-Run `pnpm changeset` in any PR that changes a published package, and commit the file it makes. Once that lands on `main`, a "chore: release packages" PR opens. Merging it publishes to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers), so there are no tokens to manage.
+Run `pnpm changeset` in any PR that changes a published package, and commit the file it makes. If you change `packages/shared`, pick the packages that use the part you changed, as nothing else will release them. Once that lands on `main`, a "chore: release packages" PR opens. Merging it publishes to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers), so there are no tokens to manage.
 
 ## Licence
 

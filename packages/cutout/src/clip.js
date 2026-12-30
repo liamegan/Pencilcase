@@ -1,6 +1,6 @@
+import { between, checkNotNegative, fill, lengthOf, readLines } from "@liamegan1/shared"
 import { Edges } from "./edges.js"
-import { lengthOf, readLines, readShape } from "./lines.js"
-import { checkNotNegative, fill } from "./options.js"
+import { readShape } from "./lines.js"
 
 /**
  * @typedef {import("./index.js").ClipOptions} ClipOptions
@@ -8,13 +8,6 @@ import { checkNotNegative, fill } from "./options.js"
  * @typedef {import("./index.js").LineInput} LineInput
  * @typedef {import("./index.js").Shape} Shape
  */
-
-/** @type {(a: readonly number[], b: readonly number[], t: number) => [number, number]} */
-const between = ([ax, ay], [bx, by], t) => {
-  if (t === 0) return [ax, ay]
-  if (t === 1) return [bx, by]
-  return [ax + (bx - ax) * t, ay + (by - ay) * t]
-}
 
 /**
  * The parts of a line on one side of a shape's edge. A line that's all on that side is
@@ -85,7 +78,7 @@ const clip = (lines, shape, options) => {
   if (keep !== "inside" && keep !== "outside")
     throw new RangeError(`keep must be "inside" or "outside", not ${String(keep)}.`)
   checkNotNegative("minLength", minLength)
-  const given = readLines(lines)
+  const given = readLines("lines", lines)
   const edges = new Edges(readShape(shape))
   return given.flatMap((line) => cutLine(line, edges, keep === "inside", minLength))
 }

@@ -15,11 +15,14 @@ const lines = Object.entries(glyphs)
 
 writeFileSync(
   new URL("../src/relief.js", import.meta.url),
-  `// Made by scripts/font.js, so change that instead.
-//
-// Relief SingleLine, converted from its SVG font.
-// Copyright 2022 The Relief SingleLine Project Authors (https://github.com/isdat-type/Relief-SingleLine)
-// Licensed under the SIL Open Font License, Version 1.1. See OFL.txt.
+  // The licence has to stay with the font, and builds keep comments that start with a !.
+  `/*!
+ * Relief SingleLine, converted from its SVG font.
+ * Copyright 2022 The Relief SingleLine Project Authors (https://github.com/isdat-type/Relief-SingleLine)
+ * Licensed under the SIL Open Font License, Version 1.1. See OFL.txt.
+ */
+
+// Made by scripts/font.js, so change that instead.
 
 /** @type {import("./index.js").Font} */
 const relief = {

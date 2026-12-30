@@ -1,6 +1,5 @@
-import { segmentDistanceSq, simplifyLine } from "./contour.js"
 import { frameAt, measure, pointsBetween, swing, wrapTurn } from "./measure.js"
-import { checkNotNegative, checkNumber, checkPositive, fill } from "./options.js"
+import { checkNotNegative, checkNumber, checkPositive, fill, segmentDistanceSq, simplifyLine } from "@liamegan1/shared"
 
 /**
  * @typedef {import("./measure.js").Measure} Measure

@@ -1,4 +1,4 @@
-import { distance, readLines } from "./lines.js"
+import { distance, readLines } from "@liamegan1/shared"
 import { resolveDedupe } from "./options.js"
 import { SegmentIndex } from "./segment-index.js"
 

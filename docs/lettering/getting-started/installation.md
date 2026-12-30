@@ -32,7 +32,7 @@ It ships as ES modules with TypeScript types, runs in Node and every current bro
 
 ```html
 <script type="module">
-  import { write } from "https://cdn.jsdelivr.net/npm/@liamegan1/lettering@0/src/index.js"
+  import { write } from "https://cdn.jsdelivr.net/npm/@liamegan1/lettering@0/dist/index.js"
 </script>
 ```
 

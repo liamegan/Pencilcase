@@ -1,4 +1,4 @@
-import { checkNumber, checkPositive } from "./options.js"
+import { checkNumber, checkPositive } from "@liamegan1/shared"
 
 /**
  * @typedef {import("./grid.js").Grid} Grid

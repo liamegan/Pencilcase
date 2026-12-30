@@ -1,19 +1,9 @@
-import { fill } from "./options.js"
+import { attributesOf, fill } from "@liamegan1/shared"
 
 /**
  * @typedef {import("./line.js").Line} Line
  * @typedef {import("./index.js").SVGOptions} SVGOptions
  */
-
-/** @type {Record<string, string>} */
-const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }
-
-/** @type {(attributes: Record<string, string | number | null | undefined>) => string} */
-const attributesOf = (attributes) =>
-  Object.entries(attributes)
-    .filter(([, value]) => value !== null && value !== undefined)
-    .map(([name, value]) => ` ${name}="${String(value).replace(/[&<>"]/g, (c) => ESCAPES[c])}"`)
-    .join("")
 
 /**
  * A whole SVG file, with a group for each kind of line.

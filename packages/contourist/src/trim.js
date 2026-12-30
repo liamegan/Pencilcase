@@ -1,5 +1,4 @@
-import { lengthOf } from "./contour.js"
-import { hash } from "./noise.js"
+import { hash, lengthOf } from "@liamegan1/shared"
 
 /**
  * @typedef {import("./grid.js").Point} Point

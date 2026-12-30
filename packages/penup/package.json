@@ -1,6 +1,6 @@
 {
   "name": "@liamegan1/penup",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Get lines ready for a pen plotter: cut them to the page, remove doubled ink, join and order them, estimate the time, and write an SVG with a layer for each pen.",
   "type": "module",
   "license": "MIT",

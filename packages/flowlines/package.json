@@ -1,6 +1,6 @@
 {
   "name": "@liamegan1/flowlines",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Fill a shape with evenly spaced lines that follow noise or any field of directions, and bend round obstacles.",
   "type": "module",
   "license": "MIT",

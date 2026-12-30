@@ -7,7 +7,7 @@ const shape = fromPolygons([blob(80, 50, 40)])
 const tracer = createTracer()
 
 export default (svg, controls) => {
-  const from = { facing: 0, spread: 60, stopAtWalls: false }
+  const from = { facing: 0, spread: 1, stopAtWalls: false }
   svg.setAttribute("viewBox", `0 0 ${page.width} ${page.height}`)
 
   const draw = () => {
@@ -19,11 +19,11 @@ export default (svg, controls) => {
       })
       .join("")
   }
-  addSlider(controls, "Facing", { min: -180, max: 180, step: 5, value: 0 }, (facing) => {
+  addSlider(controls, "Facing", { min: -3.1, max: 3.1, step: 0.1, value: 0 }, (facing) => {
     from.facing = facing
     draw()
   })
-  addSlider(controls, "Spread", { min: 5, max: 180, step: 5, value: 60 }, (spread) => {
+  addSlider(controls, "Spread", { min: 0.1, max: 3.1, step: 0.1, value: 1 }, (spread) => {
     from.spread = spread
     draw()
   })

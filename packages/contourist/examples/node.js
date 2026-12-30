@@ -10,7 +10,7 @@ const circle = Array.from({ length: 120 }, (_, i) => {
 const { lines } = trace(fromPolygons([circle]), {
   ...page,
   spacing: 7,
-  from: { facing: 0, spread: 80, stopAtWalls: false },
+  from: { facing: 0, spread: 1.4, stopAtWalls: false },
 })
 
 const letters = [..."the sea the sea the open sea ~ "]
@@ -22,9 +22,9 @@ const text = lines
   .map((line) => {
     // Turn round any line that would be upside down in the middle.
     const { angle } = line.at(line.length / 2)
-    return Math.abs(angle) > 90 ? line.reversed() : line
+    return Math.abs(angle) > Math.PI / 2 ? line.reversed() : line
   })
-  .flatMap((line) => line.place(widths, { repeat: true, maxTurn: 50, across: 1 }))
+  .flatMap((line) => line.place(widths, { repeat: true, maxTurn: 0.9, across: 1 }))
   .map(({ index, transform }) => `<text transform="${transform}">${letters[index]}</text>`)
 
 const file = new URL("letters.svg", import.meta.url)

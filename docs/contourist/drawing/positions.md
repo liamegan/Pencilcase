@@ -22,7 +22,7 @@ line.point(20, 3) // the page position 20 along and 3 across
 line.nearest(105, 148) // back from the page to along and across
 ```
 
-`angle` is in degrees, clockwise on screen, ready for SVG's `rotate()`.
+`angle` is in radians, clockwise on screen. SVG's `rotate()` needs degrees, so multiply it by `180 / Math.PI` there.
 
 Distances past the end of a closed line wrap round. An open line carries straight on past its ends.
 

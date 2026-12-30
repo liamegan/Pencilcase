@@ -22,7 +22,7 @@ export default (svg) => {
       ...page,
       spacing: 3,
       resolution: 256,
-      from: { facing: 0, spread: 20, stopAtWalls: false },
+      from: { facing: 0, spread: 0.35, stopAtWalls: false },
       obstacle: fromPolygons([circle(x, y, 14)]),
     })
     path.setAttribute("d", lines.map((line) => line.path()).join(""))

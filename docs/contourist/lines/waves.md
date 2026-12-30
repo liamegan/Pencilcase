@@ -8,7 +8,7 @@ Lines can leave from only some sides of a shape, bend round what's in the way, a
 
 ## Choosing sides
 
-Set `from` to an object. `facing` is a direction in degrees clockwise from up, and `spread` is how far off it a side may face. Facing 0 with a spread of 60 takes every part of the outline within 60° of facing straight up.
+Set `from` to an object. `facing` is a direction in radians clockwise from up, and `spread` is how far off it a side may face. Facing 0 with a spread of `Math.PI / 3` takes every part of the outline within 60° of facing straight up.
 
 If no side faces that way, there are no lines.
 

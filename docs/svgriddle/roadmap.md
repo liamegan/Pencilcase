@@ -29,11 +29,9 @@ The methods in [Drawing inside cells](#drawing-inside-cells) would belong to `Sh
 
 ## Drawing inside cells
 
-These work on merged shapes as well as single cells.
+These would work on merged shapes as well as single cells. To clip or hatch, use [Cutout](/cutout/), which takes a cell's `polygons()`.
 
-- **`cell.clip(lines)`** keeps only the parts of any artwork that fall inside a cell.
-- **`cell.hatch({ angle, spacing })`** returns plotter-ready fill lines, built on `clip`.
-- **`cell.inset(distance)`** shrinks a cell, to leave a gap or allow for the pen's width. It's the hardest of these, because a cell can split or vanish as it shrinks.
+- **`cell.inset(distance)`** shrinks a cell, to leave a gap or allow for the pen's width. It's the harder of these, because a cell can split or vanish as it shrinks.
 - **`cell.inscribedCircle()`** finds the largest circle that fits, for placing motifs or labels.
 
 Until then, [Drawing inside cells](/svgriddle/cells/drawing-inside) shows how to do some of this with `polygons()` and `contains()`.

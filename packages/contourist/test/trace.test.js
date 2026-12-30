@@ -40,7 +40,7 @@ describe("rings on a page of any size", () => {
     const { lines } = trace(fromPolygons([box(60, 60, 150, 120)]), {
       ...A4,
       spacing: 10,
-      from: { facing: 0, spread: 20, stopAtWalls: false },
+      from: { facing: 0, spread: Math.PI / 9, stopAtWalls: false },
     })
     const ys = lines.flatMap((l) => l.points.map(([, y]) => y))
     const xs = lines.flatMap((l) => l.points.map(([x]) => x))
@@ -116,10 +116,10 @@ describe("line kinds and sides", () => {
   })
 
   test("sides are labelled", () => {
-    const from = { spread: 60, stopAtWalls: false }
+    const from = { spread: Math.PI / 3, stopAtWalls: false }
     const sidesOf = (options) => [...new Set(trace(shape, { ...page, ...options }).lines.map((l) => l.side))]
     expect(sidesOf({})).toEqual(["inside"])
-    expect(sidesOf({ from: { spread: 60 } })).toEqual(["inside"])
+    expect(sidesOf({ from: { spread: Math.PI / 3 } })).toEqual(["inside"])
     expect(sidesOf({ from })).toEqual(["both"])
     expect(sidesOf({ from, outside: { spacing: 20 } }).sort()).toEqual(["inside", "outside"])
   })
@@ -301,10 +301,10 @@ describe("mistakes are explained", () => {
     [{ spacng: 3 }, 'options has no "spacng".'],
     [{ spacing: -1 }, "spacing must be a number above 0"],
     [{ hatch: { angel: 3 } }, 'hatch has no "angel".'],
-    [{ hatch: { angle: 90 } }, "hatch.angle must be between -90 and 90"],
+    [{ hatch: { angle: 90 } }, "hatch.angle must be between -π/2 and π/2"],
     [{ draw: ["ring"] }, 'draw can\'t include "ring".'],
     [{ from: "sides" }, 'from must be "outline" or an object'],
-    [{ from: { spread: 200 } }, "from.spread must be from 0 to 180"],
+    [{ from: { spread: 60 } }, "from.spread must be from 0 to π"],
     [{ from: {}, draw: "spiral" }, "A spiral needs closed rings"],
     [{ from: {}, smooth: 0.2 }, "smooth only works with"],
     [{ outside: {} }, "set from.stopAtWalls to false"],

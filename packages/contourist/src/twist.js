@@ -21,7 +21,7 @@ const phaseAt = (distance, { spacing, growth, maxSteps }) => {
  */
 
 /**
- * @param {number} twist Degrees each step turns past the last.
+ * @param {number} twist Radians each step turns past the last.
  * @param {{width: number, height: number}} page
  * @returns {Turn}
  */
@@ -30,7 +30,7 @@ const makeTwist = (twist, { width, height }) => {
   const cx = width / 2
   const cy = height / 2
   return ([x, y], phase) => {
-    const angle = (phase * twist * Math.PI) / 180
+    const angle = phase * twist
     const cos = Math.cos(angle)
     const sin = Math.sin(angle)
     const dx = x - cx

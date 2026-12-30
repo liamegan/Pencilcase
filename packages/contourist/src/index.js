@@ -28,8 +28,8 @@
 /**
  * @typedef {Object} FromSides
  *   Steps lines from only some sides of the shape, like waves leaving a shore. They bend round corners and obstacles, and stop where they meet.
- * @property {number} [facing=0] Which way the sides face, in degrees clockwise from up.
- * @property {number} [spread=60] How far off that a side may face, in degrees either way. At 180 every side counts.
+ * @property {number} [facing=0] Which way the sides face, in radians clockwise from up.
+ * @property {number} [spread=Math.PI / 3] How far off that a side may face, in radians either way. At π every side counts.
  * @property {boolean} [obstacle=false] Whether lines step away from the obstacle too.
  * @property {boolean} [stopAtWalls=true] Whether lines stop at the shape's other sides. When false they carry on across the page, and only the chosen sides and the obstacle are in the way.
  */
@@ -39,7 +39,7 @@
  *   Short strokes across the rings.
  * @property {number} [spacing] Distance between strokes along a ring.
  * @property {number} [length=0.8] Length, as a multiple of the gap between rings.
- * @property {number} [angle=0] Degrees to lean, between -90 and 90.
+ * @property {number} [angle=0] Radians to lean, between -π/2 and π/2.
  * @property {number} [jitter=0.3] Randomness in position, length and lean, from 0 to 1.
  */
 
@@ -126,7 +126,7 @@
  * @property {OutsideOptions} [outside] Rules of their own for lines outside the shape. Needs `from.stopAtWalls` to be false.
  * @property {number} [smooth=0] Rounds corners off more the deeper lines go, from 0 to 0.7. Only from the whole outline.
  * @property {NoiseOptions} [noise] Warps the steps.
- * @property {number} [twist=0] Degrees each step turns past the last, about the middle of the page. Twisted lines can cross, and leave the page.
+ * @property {number} [twist=0] Radians each step turns past the last, about the middle of the page. Twisted lines can cross, and leave the page.
  * @property {HatchOptions} [hatch] Settings for hatching.
  * @property {number} [prune] Trims the skeleton's branches into minor corners. Higher trims more. 2% of the page by default.
  * @property {boolean} [splitSpiral=false] Cuts spirals into a line per lap, so that each has a depth of its own.
@@ -185,7 +185,7 @@
  * @property {number} along Distance from the line's start.
  * @property {[number, number]} tangent Direction of the line, with a length of 1.
  * @property {[number, number]} normal Direction across the line, to its left, with a length of 1.
- * @property {number} angle Direction of the line in degrees, clockwise on screen from pointing right. Ready for SVG's `rotate()`.
+ * @property {number} angle Direction of the line in radians, clockwise on screen from pointing right. SVG's `rotate()` needs degrees.
  * @property {number} curvature How tightly it bends: 1 divided by the radius. Positive when it curves towards the normal, and 0 when straight. A sharp corner only shows up with a `span`.
  */
 
@@ -218,7 +218,7 @@
  * @property {"start" | "center" | "end" | "justify"} [align="start"] Where they go. `justify` spreads them over the whole line, ignoring `gap`.
  * @property {number} [from=0] Distance along the line to begin at.
  * @property {number} [across=0] Lifts them off the line, along its normal.
- * @property {number} [maxTurn=360] Most degrees the line may bend under one of them. They move along to skip anything tighter.
+ * @property {number} [maxTurn=2 * Math.PI] Most radians the line may bend under one of them. They move along to skip anything tighter.
  * @property {boolean} [repeat=false] Goes back to the first when it runs out, until the line is full.
  */
 

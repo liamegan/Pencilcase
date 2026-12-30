@@ -23,7 +23,16 @@ const guideSidebar = ({ name, sidebar }: Package): DefaultTheme.SidebarItem[] =>
     ...group,
     items: group.items?.map((item) => ({ ...item, link: `/${name}${item.link}` })),
   })),
-  { text: "Reference", items: [{ text: "API", link: `/${name}/api/` }] },
+  {
+    text: "Reference",
+    items: [
+      { text: "API", link: `/${name}/api/` },
+      {
+        text: `Source, v${readJson(`../../packages/${name}/package.json`).version}`,
+        link: `${repo}/tree/main/packages/${name}`,
+      },
+    ],
+  },
 ]
 
 const sidebar: DefaultTheme.SidebarMulti = {
@@ -83,18 +92,15 @@ export default defineConfig({
     logo: { src: "/logo.svg", alt: "" },
     siteTitle: "Pencilcase",
     nav: [
-      ...packages.map(({ name, title }) => ({
-        text: title,
-        activeMatch: `^/${name}/`,
-        items: [
-          { text: "Docs", link: `/${name}/`, activeMatch: `^/${name}/(?!api/)` },
-          { text: "API", link: `/${name}/api/`, activeMatch: `^/${name}/api/` },
-          {
-            text: `v${readJson(`../../packages/${name}/package.json`).version}`,
-            link: `${repo}/tree/main/packages/${name}`,
-          },
-        ],
-      })),
+      {
+        text: "Packages",
+        activeMatch: `^/(${packages.map(({ name }) => name).join("|")})/`,
+        items: packages.map(({ name, title }) => ({
+          text: title,
+          link: `/${name}/`,
+          activeMatch: `^/${name}/`,
+        })),
+      },
       { text: "Roadmap", link: "/roadmap" },
     ],
     sidebar,

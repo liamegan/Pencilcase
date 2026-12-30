@@ -28,7 +28,7 @@ Lengths can be in any unit. The defaults suit millimetres, which is what plotter
 document.querySelector("svg").innerHTML = `<path d="${grid.path()}" fill="none" stroke="#000" />`
 ```
 
-Give the SVG a `viewBox` that matches the page, `0 0 210 297` here, so page units line up.
+Give the SVG a `viewBox` that matches the page, `0 0 210 297` here, so page units line up. [Easel](/easel/) can do both for you.
 
 ## Use the cells
 

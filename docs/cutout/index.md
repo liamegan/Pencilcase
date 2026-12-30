@@ -21,6 +21,6 @@ It takes and returns plain points and never touches the DOM, so the same code ru
 
 ## What it leaves to you
 
-Cutout doesn't draw anything or write files. Bring shapes from your own code, from [SVGriddle](/svgriddle/) or from [Contourist](/contourist/), and pass the lines you get to [Penup](/penup/) to plot them.
+Cutout doesn't draw anything or write files. Bring shapes from your own code, from [SVGriddle](/svgriddle/) or from [Contourist](/contourist/), and pass the lines you get to [Easel](/easel/) to show them, or to [Penup](/penup/) to plot them.
 
 Start with [installation](/cutout/getting-started/installation), then [your first cutout](/cutout/getting-started/first-cutout).

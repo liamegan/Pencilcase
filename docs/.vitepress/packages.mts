@@ -76,6 +76,29 @@ export const packages: Package[] = [
     ],
   },
   {
+    name: "easel",
+    title: "Easel",
+    description: "Draw lines as SVG, straight into a page or as a file, from points or path data.",
+    sidebar: [
+      {
+        text: "Getting started",
+        items: [
+          { text: "Introduction", link: "/" },
+          { text: "Installation", link: "/getting-started/installation" },
+          { text: "Your first layers", link: "/getting-started/first-layers" },
+        ],
+      },
+      {
+        text: "Guides",
+        items: [
+          { text: "Layers", link: "/guides/layers" },
+          { text: "In a page", link: "/guides/in-a-page" },
+          { text: "Files", link: "/guides/files" },
+        ],
+      },
+    ],
+  },
+  {
     name: "lettering",
     title: "Lettering",
     description: "Write text as single pen strokes, as plain points for pen plotters, laser cutters and SVG.",

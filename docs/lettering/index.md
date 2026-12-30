@@ -22,6 +22,6 @@ It returns plain points and never touches the DOM, so the same code runs in an i
 
 ## What it leaves to you
 
-Lettering doesn't draw anything or write files. Pass the lines you get to [Penup](/penup/) to plot them. It can't use ordinary TTF and OTF fonts, or write from right to left.
+Lettering doesn't draw anything or write files. Pass the lines you get to [Easel](/easel/) to show them, or to [Penup](/penup/) to plot them. It can't use ordinary TTF and OTF fonts, or write from right to left.
 
 Start with [installation](/lettering/getting-started/installation), then [your first words](/lettering/getting-started/first-words).

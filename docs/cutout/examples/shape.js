@@ -6,6 +6,4 @@ const star = (x, y, size) =>
     return [x + r * Math.sin(a), y - r * Math.cos(a)]
   })
 
-const pathOf = ({ points, closed }) => `M${points.map((point) => point.join(" ")).join("L")}${closed ? "Z" : ""}`
-
-export { pathOf, star }
+export { star }

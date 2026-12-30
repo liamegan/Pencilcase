@@ -1,17 +1,27 @@
-const pathOf = ({ points, closed }) => `M${points.map((point) => point.join(" ")).join("L")}${closed ? "Z" : ""}`
+import { draw } from "@liamegan1/easel"
 
 /** Draws lines, and dashes where the pen travels between them. */
-const drawTravel = (svg, lines, home = [0, 0]) => {
+const drawTravel = (svg, lines, page, home = [0, 0]) => {
+  const travel = []
   let pen = home
-  let travel = ""
   for (const { points, closed } of lines) {
-    travel += `M${pen.join(" ")}L${points[0].join(" ")}`
+    travel.push([pen, points[0]])
     pen = points[closed ? 0 : points.length - 1]
   }
-  travel += `M${pen.join(" ")}L${home.join(" ")}`
-  svg.innerHTML =
-    `<path d="${lines.map(pathOf).join("")}" stroke="var(--line)" stroke-width="0.6" />` +
-    `<path d="${travel}" stroke="var(--accent)" stroke-width="0.25" stroke-dasharray="1 1" />`
+  travel.push([pen, home])
+  draw(
+    svg,
+    [
+      { lines, stroke: "var(--line)", strokeWidth: 0.6 },
+      {
+        lines: travel,
+        stroke: "var(--accent)",
+        strokeWidth: 0.25,
+        attributes: { "stroke-dasharray": "1 1", "stroke-linecap": "butt" },
+      },
+    ],
+    page
+  )
 }
 
 /** Adds a labelled checkbox, ticked to start with. */
@@ -24,4 +34,4 @@ const addCheckbox = (controls, text, onInput) => {
   controls.append(label)
 }
 
-export { addCheckbox, drawTravel, pathOf }
+export { addCheckbox, drawTravel }

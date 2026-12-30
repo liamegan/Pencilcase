@@ -32,6 +32,14 @@ Cut lines to any shape, or fill it with hatching. Reach for it when artwork shou
 
 [Read the Cutout docs](/cutout/)
 
+## Easel
+
+Draw lines as SVG, straight into a page or as a file. Reach for it when you have lines from any of the other packages and want to see them.
+
+<Example src="easel/fade" label="Rings that get wider and change colour towards the middle of a blob" :height="300" />
+
+[Read the Easel docs](/easel/)
+
 ## Lettering
 
 Write text as single pen strokes, rather than outlines. Reach for it when a drawing needs a title, a signature or a poem.

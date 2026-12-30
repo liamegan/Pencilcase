@@ -34,4 +34,6 @@ Things that don't fit are left out, so check the length of the result if you nee
 - **Too tall?** `line.gap` is the distance to the next line. On a reversed line it's below the text, not above.
 - **Letters too close?** Measure the font you're drawing with. Contourist knows nothing about fonts, so it only has the widths you give it.
 
-For letters as outlines, for a plotter say, [bend them to the line](/contourist/drawing/warping) instead.
+## For a plotter
+
+A plotter can't draw `<text>`. [Lettering](/lettering/guides/along-a-line) writes letters as pen strokes, gives you their widths, and draws each one where `place` puts it.

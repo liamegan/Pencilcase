@@ -1,0 +1,53 @@
+{
+  "name": "@liamegan1/lettering",
+  "version": "0.0.0",
+  "description": "Write text as single pen strokes, as plain points for pen plotters, laser cutters and SVG.",
+  "type": "module",
+  "license": "MIT AND OFL-1.1",
+  "author": "Liam Egan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liamegan/Pencilcase.git",
+    "directory": "packages/lettering"
+  },
+  "keywords": [
+    "svg",
+    "text",
+    "single-line-font",
+    "stroke-font",
+    "hershey",
+    "pen-plotter",
+    "engraving",
+    "generative-art"
+  ],
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "types": "./types/index.d.ts",
+  "files": [
+    "src",
+    "types",
+    "OFL.txt"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "check": "tsc --noEmit && pnpm test",
+    "types": "rm -rf types && tsc -p tsconfig.types.json",
+    "test": "vitest run",
+    "test:browser": "vitest --config vitest.browser.config.js",
+    "example": "node examples/node.js",
+    "prepack": "pnpm run types",
+    "font": "node scripts/font.js"
+  },
+  "devDependencies": {
+    "@liamegan1/penup": "workspace:^",
+    "@vitest/browser-preview": "^5.1.2",
+    "contourist": "workspace:^",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

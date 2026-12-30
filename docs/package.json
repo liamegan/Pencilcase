@@ -6,6 +6,7 @@
     "api": "pnpm run \"/^api:/\"",
     "api:contourist": "typedoc --options contourist/typedoc.json",
     "api:cutout": "typedoc --options cutout/typedoc.json",
+    "api:lettering": "typedoc --options lettering/typedoc.json",
     "api:penup": "typedoc --options penup/typedoc.json",
     "api:svgriddle": "typedoc --options svgriddle/typedoc.json",
     "dev": "pnpm run api && vitepress dev",
@@ -14,6 +15,7 @@
   },
   "devDependencies": {
     "@liamegan1/cutout": "workspace:^",
+    "@liamegan1/lettering": "workspace:^",
     "@liamegan1/penup": "workspace:^",
     "contourist": "workspace:^",
     "svgriddle": "workspace:^",

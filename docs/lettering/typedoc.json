@@ -1,0 +1,13 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "extends": [
+    "../typedoc.base.json"
+  ],
+  "name": "Lettering",
+  "entryPoints": [
+    "../../packages/lettering/src/index.js"
+  ],
+  "tsconfig": "../../packages/lettering/tsconfig.json",
+  "out": "./api",
+  "docsRoot": "../"
+}

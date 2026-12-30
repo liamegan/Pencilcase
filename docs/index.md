@@ -40,6 +40,14 @@ Draw lines as SVG, straight into a page or as a file. Reach for it when you have
 
 [Read the Easel docs](/easel/)
 
+## Flowlines
+
+Fill a shape with evenly spaced lines that follow noise, or any directions you choose. Reach for it when you want swirls, currents or wind, with or without something in the way.
+
+<Example src="flowlines/rocks" label="Lines flowing round three rocks" :height="300" />
+
+[Read the Flowlines docs](/flowlines/)
+
 ## Lettering
 
 Write text as single pen strokes, rather than outlines. Reach for it when a drawing needs a title, a signature or a poem.

@@ -1,13 +1,19 @@
-import { checkNotNegative, checkNumber, checkPositive, fill, isPoint } from "@liamegan1/shared"
-import { cutLine } from "./clip.js"
-import { Edges } from "./edges.js"
-import { readShape } from "./lines.js"
+import {
+  Edges,
+  checkNotNegative,
+  checkNumber,
+  checkPositive,
+  fill,
+  isPoint,
+  readShape,
+} from "@liamegan1/shared"
+import { cutLine } from "./cut-line.js"
 
 /**
  * @typedef {import("./index.js").HatchOptions} HatchOptions
  * @typedef {import("./index.js").Line} Line
  * @typedef {import("./index.js").Shape} Shape
- * @typedef {import("./lines.js").Loop} Loop
+ * @typedef {Array<[number, number]>} Loop
  */
 
 // Longest stroke that can connect two lines, as a multiple of the spacing.

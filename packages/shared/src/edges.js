@@ -1,4 +1,4 @@
-/** @typedef {import("./lines.js").Loop} Loop */
+/** @typedef {import("./shape.js").Loop} Loop */
 
 // Share of the shape's size within which something counts as on its edge. Far too small to
 // see, but well clear of rounding errors.
@@ -16,6 +16,8 @@ class Edges {
   #height = 1
   /** How close to an edge counts as on it. */
   slack
+  /** The box round the shape, or null if it has no edges. @type {{x0: number, y0: number, x1: number, y1: number} | null} */
+  bounds = null
 
   /** @param {Loop[]} loops */
   constructor(loops) {
@@ -36,6 +38,7 @@ class Edges {
     const count = coords.length / 4
     this.slack = count ? Math.max(right - left, bottom - this.#top) * SLACK : 0
     if (!count) return
+    this.bounds = { x0: left, y0: this.#top, x1: right, y1: bottom }
     // Room for anything that's just past the edge, but still counts as on it.
     this.#top -= this.slack
     const rows = Math.min(MAX_ROWS, Math.max(1, Math.ceil(count / 2)))

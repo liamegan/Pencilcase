@@ -1,0 +1,13 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "extends": [
+    "../typedoc.base.json"
+  ],
+  "name": "Scatter",
+  "entryPoints": [
+    "../../packages/scatter/src/index.js"
+  ],
+  "tsconfig": "../../packages/scatter/tsconfig.json",
+  "out": "./api",
+  "docsRoot": "../"
+}

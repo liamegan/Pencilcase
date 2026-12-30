@@ -1,0 +1,55 @@
+{
+  "name": "@liamegan1/scatter",
+  "version": "0.0.0",
+  "description": "Fill a shape with evenly spread points, or with packed circles that never overlap.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Liam Egan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liamegan/Pencilcase.git",
+    "directory": "packages/scatter"
+  },
+  "keywords": [
+    "poisson-disc",
+    "blue-noise",
+    "circle-packing",
+    "scatter",
+    "stippling",
+    "svg",
+    "pen-plotter",
+    "generative-art"
+  ],
+  "exports": "./src/index.js",
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./types/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "types": "./types/index.d.ts"
+  },
+  "files": [
+    "dist",
+    "types"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "check": "tsc --noEmit && pnpm test",
+    "build": "node ../../scripts/build.js",
+    "test": "vitest run",
+    "test:browser": "vitest --config vitest.browser.config.js",
+    "example": "node examples/node.js",
+    "prepack": "pnpm run build"
+  },
+  "devDependencies": {
+    "@liamegan1/easel": "workspace:^",
+    "@liamegan1/shared": "workspace:^",
+    "@vitest/browser-preview": "^5.1.2",
+    "svgriddle": "workspace:^",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

@@ -64,6 +64,14 @@ Get lines ready for a pen plotter: tidy them, order them to save time, and write
 
 [Read the Penup docs](/penup/)
 
+## Scatter
+
+Fill a shape with evenly spread points, or with circles that fit together. Reach for it when you want dots, bubbles, or a place to put each of many motifs.
+
+<Example src="scatter/bubbles" label="A blob filled with circles of many sizes" :height="300" />
+
+[Read the Scatter docs](/scatter/)
+
 ## Together
 
 SVGriddle's cells are shapes, so Contourist can fill them. Here every cell of a grid has rings of its own:

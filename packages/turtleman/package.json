@@ -1,6 +1,6 @@
 {
   "name": "turtleman",
-  "version": "1.0.7",
+  "version": "2.0.0",
   "description": "Draw with turtle graphics, like Logo, and get the lines as plain points or SVG.",
   "type": "module",
   "license": "MIT",

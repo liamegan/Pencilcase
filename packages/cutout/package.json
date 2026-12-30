@@ -1,6 +1,6 @@
 {
   "name": "@liamegan1/cutout",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Cut lines to any shape, or fill it with hatching, as plain points for pen plotters and SVG.",
   "type": "module",
   "license": "MIT",

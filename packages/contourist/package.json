@@ -1,6 +1,6 @@
 {
   "name": "contourist",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Turn any shape into contour lines, waves, spirals and hatching, then place letters, shapes and other lines along them. For SVG, canvas and pen plotters.",
   "type": "module",
   "license": "MIT",

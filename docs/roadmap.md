@@ -15,9 +15,9 @@ SVGriddle has [a roadmap of its own](/svgriddle/roadmap).
 
 Both are hard, because a shape can split or vanish as it changes. Until then, [Contourist's rings](/cutout/guides/shapes#from-contourist) can stand in for an inset.
 
-## Packing and scattering
+## More for Scatter
 
-Fill a shape with circles, dots or motifs. Evenly spread points come first, then packed circles, then motifs of any shape. The same seed would always give the same result.
+[Scatter](/scatter/) spreads points and packs circles now. Packing motifs of any shape would come next, so that they fit together closely.
 
 ## Existing projects
 

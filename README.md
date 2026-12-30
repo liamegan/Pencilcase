@@ -10,6 +10,7 @@ A monorepo of drawing utilities, built with [Vite](https://vite.dev) and [pnpm](
 | [`@liamegan1/flowlines`](packages/flowlines) | Fill a shape with evenly spaced lines that follow noise or any field, and bend round obstacles. |
 | [`@liamegan1/lettering`](packages/lettering) | Write text as single pen strokes, as plain points for pen plotters, laser cutters and SVG. |
 | [`@liamegan1/penup`](packages/penup) | Get lines ready for a pen plotter: cut, clean, join and order them, estimate the time, and write an SVG with a layer for each pen. |
+| [`@liamegan1/scatter`](packages/scatter) | Fill a shape with evenly spread points, or with packed circles that never overlap. |
 | [`svgriddle`](packages/svgriddle) | Overlay grids and get every enclosed cell as SVG paths, with joined-up strokes for pen plotters. |
 
 ## Layout

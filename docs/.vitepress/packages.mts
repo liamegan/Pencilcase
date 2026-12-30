@@ -173,6 +173,29 @@ export const packages: Package[] = [
     ],
   },
   {
+    name: "scatter",
+    title: "Scatter",
+    description:
+      "Fill a shape with evenly spread points, or with packed circles that never overlap.",
+    sidebar: [
+      {
+        text: "Getting started",
+        items: [
+          { text: "Introduction", link: "/" },
+          { text: "Installation", link: "/getting-started/installation" },
+          { text: "Your first scatter", link: "/getting-started/first-scatter" },
+        ],
+      },
+      {
+        text: "Guides",
+        items: [
+          { text: "Points", link: "/guides/points" },
+          { text: "Circles", link: "/guides/circles" },
+        ],
+      },
+    ],
+  },
+  {
     name: "svgriddle",
     title: "SVGriddle",
     description:

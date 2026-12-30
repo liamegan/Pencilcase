@@ -6,6 +6,7 @@ A monorepo of drawing utilities, built with [Vite](https://vite.dev) and [pnpm](
 | --- | --- |
 | [`contourist`](packages/contourist) | Turn any shape into contour lines, waves, spirals and hatching, then draw letters, shapes and other lines along them. |
 | [`@liamegan1/cutout`](packages/cutout) | Cut lines to any shape, or fill it with hatching, as plain points for pen plotters and SVG. |
+| [`@liamegan1/lettering`](packages/lettering) | Write text as single pen strokes, as plain points for pen plotters, laser cutters and SVG. |
 | [`@liamegan1/penup`](packages/penup) | Get lines ready for a pen plotter: cut, clean, join and order them, estimate the time, and write an SVG with a layer for each pen. |
 | [`svgriddle`](packages/svgriddle) | Overlay grids and get every enclosed cell as SVG paths, with joined-up strokes for pen plotters. |
 
@@ -40,4 +41,4 @@ Run `pnpm changeset` in any PR that changes a published package, and commit the 
 
 ## Licence
 
-MIT
+MIT, except for the font in `packages/lettering`, which is under the [SIL Open Font License](packages/lettering/OFL.txt).

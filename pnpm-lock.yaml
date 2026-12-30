@@ -178,6 +178,9 @@ importers:
       '@liamegan1/cutout':
         specifier: workspace:^
         version: link:../packages/cutout
+      '@liamegan1/lettering':
+        specifier: workspace:^
+        version: link:../packages/lettering
       '@liamegan1/penup':
         specifier: workspace:^
         version: link:../packages/penup
@@ -241,6 +244,27 @@ importers:
       svgriddle:
         specifier: workspace:^
         version: link:../svgriddle
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6(@types/node@26.6.12)(yaml@2.9.1)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))
+
+  packages/lettering:
+    devDependencies:
+      '@liamegan1/penup':
+        specifier: workspace:^
+        version: link:../penup
+      '@vitest/browser-preview':
+        specifier: ^5.1.2
+        version: 5.1.2(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))(vitest@5.1.2)
+      contourist:
+        specifier: workspace:^
+        version: link:../contourist
       typescript:
         specifier: ~6.0.3
         version: 6.0.3

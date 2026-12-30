@@ -15,12 +15,6 @@ SVGriddle has [a roadmap of its own](/svgriddle/roadmap).
 
 Both are hard, because a shape can split or vanish as it changes. Until then, [Contourist's rings](/cutout/guides/shapes#from-contourist) can stand in for an inset.
 
-## Single-line lettering
-
-Ordinary fonts are outlines, so a plotter draws round every letter. This would turn text into single pen strokes, and give the letter widths that Contourist needs to [place letters along a line](/contourist/drawing/placing).
-
-It would start with one font and basic Latin letters. The font isn't chosen yet, and its licence has to allow sharing it in a package.
-
 ## Flow fields
 
 Evenly spaced lines that follow a field of angles or noise, and bend around obstacles.

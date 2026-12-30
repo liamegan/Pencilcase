@@ -76,6 +76,29 @@ export const packages: Package[] = [
     ],
   },
   {
+    name: "lettering",
+    title: "Lettering",
+    description: "Write text as single pen strokes, as plain points for pen plotters, laser cutters and SVG.",
+    sidebar: [
+      {
+        text: "Getting started",
+        items: [
+          { text: "Introduction", link: "/" },
+          { text: "Installation", link: "/getting-started/installation" },
+          { text: "Your first words", link: "/getting-started/first-words" },
+        ],
+      },
+      {
+        text: "Guides",
+        items: [
+          { text: "Setting text", link: "/guides/setting-text" },
+          { text: "Along a line", link: "/guides/along-a-line" },
+          { text: "Fonts", link: "/guides/fonts" },
+        ],
+      },
+    ],
+  },
+  {
     name: "penup",
     title: "Penup",
     description:

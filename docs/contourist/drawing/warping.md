@@ -19,9 +19,11 @@ Straight edges get extra points where they need to curve. Set `closed` if the ar
 
 `along`, `across` and `scale` move and size the artwork, so one drawing can be used many times.
 
-## Letters as outlines
+## Letters
 
-A font library such as [opentype.js](https://opentype.js.org) gives you letters as paths. Turn the curves into points, then warp them. Whole words bend smoothly, where `place` keeps each letter rigid.
+[Lettering](/lettering/guides/along-a-line#bend-whole-words) writes text as pen strokes, ready to warp.
+
+For outlines, a font library such as [opentype.js](https://opentype.js.org) gives you letters as paths. Turn the curves into points, then warp them. Whole words bend smoothly, where `place` keeps each letter rigid.
 
 ## Lines beside lines
 

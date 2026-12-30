@@ -32,6 +32,14 @@ Cut lines to any shape, or fill it with hatching. Reach for it when artwork shou
 
 [Read the Cutout docs](/cutout/)
 
+## Lettering
+
+Write text as single pen strokes, rather than outlines. Reach for it when a drawing needs a title, a signature or a poem.
+
+<Example src="lettering/along" label="A sentence repeated along every ring of a blob" :height="300" />
+
+[Read the Lettering docs](/lettering/)
+
 ## Penup
 
 Get lines ready for a pen plotter: tidy them, order them to save time, and write an SVG with a layer for each pen. Reach for it when a drawing is finished and you want it on paper.

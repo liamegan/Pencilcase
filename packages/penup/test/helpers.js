@@ -1,4 +1,4 @@
-import { segmentDistance } from "../src/simplify.js"
+import { segmentDistanceSq } from "@liamegan1/shared"
 import { lengthOf } from "../src/lines.js"
 
 const open = (...points) => ({ points, closed: false })
@@ -76,7 +76,7 @@ const inkDistance = (from, to, step = 0.25) => {
     for (let k = 0; k <= n; k++) {
       const p = [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]
       let best = Infinity
-      for (const [c, d] of others) best = Math.min(best, segmentDistance(p, c, d))
+      for (const [c, d] of others) best = Math.min(best, Math.sqrt(segmentDistanceSq(...p, ...c, ...d)))
       worst = Math.max(worst, best)
     }
   }

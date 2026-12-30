@@ -1,5 +1,6 @@
-import { distance, endOf, readLines, startOf } from "./lines.js"
-import { DEFAULTS, checkFlag, checkPoint, fill } from "./options.js"
+import { checkFlag, checkPoint, distance, fill, readLines } from "@liamegan1/shared"
+import { endOf, startOf } from "./lines.js"
+import { DEFAULTS } from "./options.js"
 import { PointGrid } from "./point-grid.js"
 
 /**

@@ -1,5 +1,5 @@
+import { checkChoice, checkNumber, checkPositive, fill } from "@liamegan1/shared"
 import { kern } from "./font.js"
-import { checkChoice, checkNumber, checkPositive, fill } from "./options.js"
 import { linesFromPath } from "./path.js"
 import { relief } from "./relief.js"
 

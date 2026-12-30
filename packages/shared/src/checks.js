@@ -1,3 +1,5 @@
+import { isPoint } from "./lines.js"
+
 /**
  * @param {string} name Used in the message.
  * @param {unknown} value
@@ -13,13 +15,41 @@ const checkNumber = (name, value, test = () => true, need = "a finite number") =
 }
 
 /** @type {(name: string, value: unknown) => number} */
-const checkPositive = (name, value) =>
-  checkNumber(name, value, (v) => v > 0, "a number above 0")
+const checkPositive = (name, value) => checkNumber(name, value, (v) => v > 0, "a number above 0")
+
+/** @type {(name: string, value: unknown) => number} */
+const checkNotNegative = (name, value) => checkNumber(name, value, (v) => v >= 0, "0 or more")
+
+/** @type {(name: string, value: unknown, min?: number, max?: number) => number} */
+const checkBetween = (name, value, min = 0, max = 1) =>
+  checkNumber(name, value, (v) => v >= min && v <= max, `from ${min} to ${max}`)
+
+/** @type {(name: string, value: unknown, min: number) => number} */
+const checkWhole = (name, value, min) =>
+  checkNumber(name, value, (v) => v >= min && Number.isInteger(v), `a whole number, ${min} or more`)
 
 /** @type {(name: string, value: unknown, choices: string[]) => void} */
 const checkChoice = (name, value, choices) => {
   if (!choices.includes(/** @type {any} */ (value)))
     throw new RangeError(`${name} must be ${choices.map((c) => `"${c}"`).join(" or ")}, not ${String(value)}.`)
+}
+
+/** @type {(name: string, value: unknown) => string} */
+const checkText = (name, value) => {
+  if (typeof value !== "string") throw new TypeError(`${name} must be a string.`)
+  return value
+}
+
+/** @type {(name: string, value: unknown) => boolean} */
+const checkFlag = (name, value) => {
+  if (typeof value !== "boolean") throw new TypeError(`${name} must be true or false.`)
+  return value
+}
+
+/** @type {(name: string, value: unknown) => [number, number]} */
+const checkPoint = (name, value) => {
+  if (!isPoint(value)) throw new TypeError(`${name} must be a point, as [x, y].`)
+  return [value[0], value[1]]
 }
 
 /**
@@ -44,4 +74,15 @@ const fill = (name, given, defaults, extra = []) => {
   return { ...defaults, ...Object.fromEntries(entries) }
 }
 
-export { checkChoice, checkNumber, checkPositive, fill }
+export {
+  checkBetween,
+  checkChoice,
+  checkFlag,
+  checkNotNegative,
+  checkNumber,
+  checkPoint,
+  checkPositive,
+  checkText,
+  checkWhole,
+  fill,
+}

@@ -1,4 +1,5 @@
-import { contour, contourWithin, makeTiles, simplifyLine, simplifyLoop } from "./contour.js"
+import { simplifyLine, simplifyLoop } from "@liamegan1/shared"
+import { contour, contourWithin, makeTiles } from "./contour.js"
 import { toPage } from "./grid.js"
 import { makeTwist } from "./twist.js"
 

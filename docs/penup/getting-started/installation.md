@@ -32,6 +32,6 @@ It ships as ES modules with TypeScript types, runs in Node and every current bro
 
 ```html
 <script type="module">
-  import { plan } from "https://cdn.jsdelivr.net/npm/@liamegan1/penup@0/src/index.js"
+  import { plan } from "https://cdn.jsdelivr.net/npm/@liamegan1/penup@0/dist/index.js"
 </script>
 ```

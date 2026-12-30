@@ -1,6 +1,5 @@
-import { simplifyLine } from "./contour.js"
 import { makeSampler } from "./grid.js"
-import { hash } from "./noise.js"
+import { hash, simplifyLine } from "@liamegan1/shared"
 import { deepestOf } from "./rings.js"
 import { makeTwist, phaseAt } from "./twist.js"
 

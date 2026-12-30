@@ -36,6 +36,10 @@ jobs:
       - name: Check
         run: pnpm check
 
+      # Packages run from source here, so only this sees what npm will get
+      - name: Check the published packages
+        run: pnpm check:published
+
       # TypeDoc fails on an undocumented export, and VitePress on a dead link
       - name: Build docs
         run: pnpm docs:build

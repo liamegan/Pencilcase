@@ -1,4 +1,5 @@
-import { chain, segmentDistanceSq, simplifyLine } from "./contour.js"
+import { segmentDistanceSq, simplifyLine } from "@liamegan1/shared"
+import { chain } from "./contour.js"
 import { makeSampler } from "./grid.js"
 import { makeTwist, phaseAt } from "./twist.js"
 

@@ -48,6 +48,10 @@ jobs:
       - name: Check
         run: pnpm check
 
+      # Packages run from source here, so only this sees what npm will get
+      - name: Check the published packages
+        run: pnpm check:published
+
       - name: Create release pull request or publish
         uses: changesets/action@v2
         with:

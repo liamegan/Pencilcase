@@ -1,3 +1,5 @@
+import { between } from "@liamegan1/shared"
+
 /**
  * @typedef {import("./index.js").Line} Line
  * @typedef {[number, number]} Point
@@ -7,9 +9,6 @@ const TOKENS = /([a-zA-Z])|([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)/g
 
 /** How many numbers each command takes. @type {Record<string, number>} */
 const COUNTS = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, Z: 0 }
-
-/** @type {(a: Point, b: Point, t: number) => Point} */
-const between = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 
 /**
  * Adds a curve to a line as short straight ones, leaving out its first point.

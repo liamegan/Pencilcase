@@ -21,27 +21,31 @@
     "path-optimisation",
     "generative-art"
   ],
-  "exports": {
-    ".": {
-      "types": "./types/index.d.ts",
-      "default": "./src/index.js"
-    }
+  "exports": "./src/index.js",
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./types/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "types": "./types/index.d.ts"
   },
-  "types": "./types/index.d.ts",
   "files": [
-    "src",
+    "dist",
     "types"
   ],
   "sideEffects": false,
   "scripts": {
     "check": "tsc --noEmit && pnpm test",
-    "types": "rm -rf types && tsc -p tsconfig.types.json",
+    "build": "node ../../scripts/build.js",
     "test": "vitest run",
     "test:browser": "vitest --config vitest.browser.config.js",
     "example": "node examples/node.js",
-    "prepack": "pnpm run types"
+    "prepack": "pnpm run build"
   },
   "devDependencies": {
+    "@liamegan1/shared": "workspace:^",
     "@vitest/browser-preview": "^5.1.2",
     "contourist": "workspace:^",
     "svgriddle": "workspace:^",

@@ -32,6 +32,6 @@ It ships as ES modules with TypeScript types, runs in Node and every current bro
 
 ```html
 <script type="module">
-  import { trace, fromPolygons } from "https://cdn.jsdelivr.net/npm/contourist@0/src/index.js"
+  import { trace, fromPolygons } from "https://cdn.jsdelivr.net/npm/contourist@0/dist/index.js"
 </script>
 ```

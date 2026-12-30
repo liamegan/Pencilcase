@@ -14,11 +14,13 @@ Each built-in grid's parameters are exported as data, so an app can build its sl
 gridParams.triangular
 // [
 //   { key: "side", label: "Side length", default: 20, min: 2, max: 200, step: 0.5, unit: "mm" },
-//   { key: "rotation", label: "Rotation", default: 0, min: -180, max: 180, step: 0.5, unit: "°" },
+//   { key: "rotation", label: "Rotation", default: 0, min: -3.14…, max: 3.14…, step: 0.0087…, unit: "rad" },
 // ]
 ```
 
 A `step` of 1 marks a count, such as `rings`, which must be a whole number.
+
+Rotation is in radians, and its `step` is half a degree. People often find degrees easier to read, so you could show `value * 180 / Math.PI` beside the slider.
 
 ## Ranges are suggestions
 

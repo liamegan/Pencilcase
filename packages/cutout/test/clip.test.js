@@ -114,7 +114,7 @@ test("inside and outside add up to the whole, and never stray", () => {
 
 describe("with the other packages", () => {
   const page = { width: 200, height: 200 }
-  const grid = combine([square({ cellWidth: 30, cellHeight: 30, rotation: 20 }), polar({ rings: 4, spacing: 20, spokes: 7 })], page)
+  const grid = combine([square({ cellWidth: 30, cellHeight: 30, rotation: 0.35 }), polar({ rings: 4, spacing: 20, spokes: 7 })], page)
 
   test("neighbouring cells make one shape, without cuts between them", () => {
     const all = grid.cells.flatMap((cell) => cell.polygons())
@@ -124,11 +124,10 @@ describe("with the other packages", () => {
 
   test("a straight-edged cell keeps its own outline from the grid", () => {
     const hexagons = combine([hexagonal({ side: 20, rotation: 0.3 })], page)
-    // Leave out the slivers at the edge of the page, which are shorter than minLength.
-    for (const cell of hexagons.cells.filter(({ area }) => area > 1)) {
+    for (const cell of hexagons.cells) {
       const [outline] = cell.polygons()
-      const kept = clip(hexagons.strokeLines(), cell.polygons())
-      expect(inkLength(kept)).toBeCloseTo(inkLength([ring(...outline)]), 2)
+      const kept = clip(hexagons.strokeLines(), cell.polygons(), { minLength: 0 })
+      expect(inkLength(kept)).toBeCloseTo(inkLength([ring(...outline)]), 6)
     }
   })
 

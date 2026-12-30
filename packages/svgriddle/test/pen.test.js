@@ -9,7 +9,9 @@ const expectPaths = (actual, expected) => {
 }
 
 // Recorded from the grid-plotter pen before its geometry moved here.
-describe.each(fixtures)("matches the pen: $name", ({ page, grids, expected }) => {
+describe.each(fixtures)("matches the pen: $name", ({ page, grids: recorded, expected }) => {
+  // The pen worked in degrees.
+  const grids = recorded.map((g) => ({ ...g, rotation: ((g.rotation ?? 0) * Math.PI) / 180 }))
   const grid = combine(grids, page)
 
   test("lines", () => {

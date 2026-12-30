@@ -27,10 +27,11 @@ const rotation = () => ({
   key: "rotation",
   label: "Rotation",
   default: 0,
-  min: -180,
-  max: 180,
-  step: 0.5,
-  unit: "°",
+  min: -Math.PI,
+  max: Math.PI,
+  // Half a degree.
+  step: Math.PI / 360,
+  unit: "rad",
 })
 
 /** @type {(count: number, spacing: number) => GridParam[]} */

@@ -14,7 +14,7 @@ Five kinds of grid, each described by a plain object. {.lead}
 | [`concentric`](/svgriddle/api/functions/concentric) | `rings: 8`, `spacing: 10`, `inner: 0` | The middle of the circles |
 | [`polar`](/svgriddle/api/functions/polar) | `rings: 6`, `spacing: 14`, `inner: 0`, `spokes: 12`, `rotation: 0` | The spokes meet, or start at `inner` |
 
-Rotation is in degrees, clockwise on screen. Square, triangular and hexagonal grids fill the page; concentric and polar grids stop at their last ring.
+Rotation is in radians, clockwise on screen, so `Math.PI / 4` is an eighth of a turn. Square, triangular and hexagonal grids fill the page; concentric and polar grids stop at their last ring.
 
 `rings` counts the gaps between circles. With an `inner` radius above 0 there's one more circle than that, because the inner edge is drawn too.
 

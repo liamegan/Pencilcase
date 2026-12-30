@@ -1,7 +1,7 @@
 import { combine, square, polar } from "svgriddle"
 
 const page = { width: 160, height: 100, margin: 5 }
-const grid = combine([square({ rotation: 20 }), polar({ rings: 3, spacing: 13 })], page)
+const grid = combine([square({ rotation: Math.PI / 9 }), polar({ rings: 3, spacing: 13 })], page)
 const strokes = grid.strokes()
 
 export default (svg, controls) => {

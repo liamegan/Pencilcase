@@ -72,4 +72,10 @@ SVGriddle's cells are shapes, so Contourist can fill them. Here every cell of a 
 
 [See how it's done](/contourist/lines/shapes#from-svgriddle), then [plot the grid and its rings with two pens](/penup/guides/layers).
 
+## Grid plotter
+
+A page for designing grids without writing any code. Overlay them, draw in the cells they make, then export a file for your plotter. It's built with SVGriddle and Penup.
+
+[Open the grid plotter](https://liamegan.github.io/Pencilcase/grid-plotter/)
+
 More packages are planned. See the [roadmap](/roadmap).

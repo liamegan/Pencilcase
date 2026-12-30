@@ -176,6 +176,21 @@ importers:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@26.6.12)(yaml@2.9.1)
 
+  apps/grid-plotter:
+    devDependencies:
+      '@liamegan1/penup':
+        specifier: workspace:^
+        version: link:../../packages/penup
+      svgriddle:
+        specifier: workspace:^
+        version: link:../../packages/svgriddle
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6(@types/node@26.6.12)(yaml@2.9.1)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.6(@types/node@26.6.12)(yaml@2.9.1))
+
   docs:
     devDependencies:
       '@liamegan1/cutout':

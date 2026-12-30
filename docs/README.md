@@ -4,7 +4,7 @@ One documentation site for every package, built with [VitePress](https://vitepre
 
 ```sh
 pnpm docs:dev      # from the repo root: API pages, then the dev server
-pnpm docs:build    # fails on an undocumented export or a dead link
+pnpm docs:build    # fails on an undocumented export or a dead link, then adds the apps
 ```
 
 - Each package has a folder of Markdown pages. Its sidebar is in `.vitepress/packages.mts`.

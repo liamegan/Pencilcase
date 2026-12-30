@@ -22,5 +22,4 @@ Fill a shape with circles, dots or motifs. Evenly spread points come first, then
 ## Existing projects
 
 - **[Turtleman](https://github.com/liamegan/Turtleman)**, for turtle graphics, would move here and keep its name on npm. It would gain tests and types, and return its lines as points.
-- **Grid plotter**, a page for designing grids with SVGriddle, would be the first tool in `apps/`. It would export its files through [Penup](/penup/).
 - **Drawer** would stay a separate project that builds on these packages. It adds sheets, pens, 3D and hiding lines behind others.

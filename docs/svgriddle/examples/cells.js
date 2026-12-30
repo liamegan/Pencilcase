@@ -2,7 +2,7 @@ import { combine, square, concentric } from "svgriddle"
 
 const page = { width: 160, height: 100, margin: 5 }
 const grid = combine(
-  [square({ cellWidth: 30, cellHeight: 30, rotation: 15 }), concentric({ rings: 3, spacing: 12 })],
+  [square({ cellWidth: 30, cellHeight: 30, rotation: Math.PI / 12 }), concentric({ rings: 3, spacing: 12 })],
   page
 )
 

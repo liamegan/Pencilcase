@@ -15,9 +15,9 @@ const PAGE_AREA = 100 * 100
 const mixes = {
   "nothing": [],
   "square": [square()],
-  "triangular": [triangular({ rotation: 13 })],
+  "triangular": [triangular({ rotation: 0.23 })],
   "hexagonal": [hexagonal()],
-  "square and polar": [square({ rotation: 7 }), polar({ x: 40, spokes: 9 })],
+  "square and polar": [square({ rotation: 0.12 }), polar({ x: 40, spokes: 9 })],
   "all five": [square(), triangular(), hexagonal(), concentric({ x: 20 }), polar()],
 }
 
@@ -146,10 +146,19 @@ describe("triangular", () => {
     }
   })
 
+  test("rotation is in radians, clockwise on screen", () => {
+    const slope = Math.PI / 6
+    // One line each way through the middle of the page.
+    const { vertices } = combine([square({ cellWidth: 200, cellHeight: 200, rotation: slope })], page)
+    // y points down, so turning clockwise takes the right-hand end lower.
+    const y = expect.closeTo(50 + 50 * Math.tan(slope))
+    expect(vertices).toContainEqual({ x: expect.closeTo(100), y })
+  })
+
   test("rotation turns it about its centre", () => {
-    const turned = combine([triangular({ side, rotation: 60 })], page)
+    const turned = combine([triangular({ side, rotation: Math.PI / 3 })], page)
     expect(turned.cells).toHaveLength(grid.cells.length)
-    const quarter = combine([triangular({ side, rotation: 90 })], page)
+    const quarter = combine([triangular({ side, rotation: Math.PI / 2 })], page)
     expect(quarter.cellAt(50.1, 45)).not.toBe(null)
     expect(quarter.vertices).toContainEqual({ x: expect.closeTo(50), y: expect.closeTo(60) })
   })

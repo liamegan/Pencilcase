@@ -36,7 +36,7 @@ Browsers need an import map to find SVGriddle and wtc-math:
 <script type="importmap">
   {
     "imports": {
-      "svgriddle": "https://cdn.jsdelivr.net/npm/svgriddle@1/src/index.js",
+      "svgriddle": "https://cdn.jsdelivr.net/npm/svgriddle@2/dist/index.js",
       "wtc-math": "https://cdn.jsdelivr.net/npm/wtc-math@1/dist/index.es.js"
     }
   }

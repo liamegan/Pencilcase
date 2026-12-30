@@ -1,3 +1,5 @@
+import { checkNotNegative, checkPositive } from "@liamegan1/shared"
+
 /** Defaults for the options that aren't about the page. Lengths are in page units. */
 const DEFAULTS = {
   margin: 0,
@@ -5,32 +7,6 @@ const DEFAULTS = {
   maxPrimitives: 60000,
   maxVertices: 100000,
 }
-
-/**
- * @param {string} name Used in the message.
- * @param {unknown} value
- * @param {(value: number) => boolean} [test]
- * @param {string} [need]
- * @returns {number}
- * @throws {RangeError}
- */
-const checkNumber = (name, value, test = () => true, need = "a finite number") => {
-  if (typeof value !== "number" || !Number.isFinite(value) || !test(value))
-    throw new RangeError(`${name} must be ${need}, not ${String(value)}.`)
-  return value
-}
-
-/** @type {(name: string, value: unknown) => number} */
-const checkPositive = (name, value) =>
-  checkNumber(name, value, (v) => v > 0, "a number above 0")
-
-/** @type {(name: string, value: unknown) => number} */
-const checkNotNegative = (name, value) =>
-  checkNumber(name, value, (v) => v >= 0, "0 or more")
-
-/** @type {(name: string, value: unknown) => number} */
-const checkCount = (name, value) =>
-  checkNumber(name, value, (v) => v >= 0 && Number.isInteger(v), "a whole number, 0 or more")
 
 /**
  * Fills in defaults, checks every value and works out the area inside the margins.
@@ -62,4 +38,4 @@ const resolveOptions = (options) => {
   }
 }
 
-export { checkNumber, checkPositive, checkNotNegative, checkCount, resolveOptions }
+export { resolveOptions }

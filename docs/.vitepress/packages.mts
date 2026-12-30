@@ -157,6 +157,7 @@ export const packages: Package[] = [
           { text: "Interactive apps", link: "/guides/interactive-apps" },
           { text: "Pen plotting", link: "/guides/pen-plotting" },
           { text: "Limits and precision", link: "/guides/limits" },
+          { text: "Upgrading to 2.0", link: "/guides/upgrading" },
         ],
       },
       {

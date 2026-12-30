@@ -1,3 +1,4 @@
+import { checkPositive } from "@liamegan1/shared"
 import { frame } from "./geometry.js"
 import { buildGrid } from "./grids.js"
 import { buildArrangement, contains } from "./arrangement.js"
@@ -8,7 +9,7 @@ import {
   chainLine,
   chainEdges,
 } from "./paths.js"
-import { checkPositive, resolveOptions } from "./options.js"
+import { resolveOptions } from "./options.js"
 
 /**
  * @typedef {import("./index.js").Cell} CellShape

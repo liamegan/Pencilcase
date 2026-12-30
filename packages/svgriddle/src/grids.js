@@ -1,6 +1,6 @@
-import { Vec2, degToRad } from "wtc-math"
+import { checkNotNegative, checkNumber, checkPositive, checkWhole } from "@liamegan1/shared"
+import { Vec2 } from "wtc-math"
 import { TAU, line, curve, clip } from "./geometry.js"
-import { checkNumber, checkPositive, checkNotNegative, checkCount } from "./options.js"
 import { gridParams, defaultsOf } from "./params.js"
 import { TooDenseError } from "./errors.js"
 
@@ -20,9 +20,8 @@ import { TooDenseError } from "./errors.js"
  */
 const localFrame = ({ x, y, rotation }, { x0, y0, x1, y1 }) => {
   const centre = new Vec2(x, y)
-  const angle = degToRad(rotation)
-  const right = new Vec2(1, 0).rotate(angle)
-  const down = new Vec2(0, 1).rotate(angle)
+  const right = new Vec2(1, 0).rotate(rotation)
+  const down = new Vec2(0, 1).rotate(rotation)
   /** @type {(u: number, v: number) => Vec2} */
   const toPage = (u, v) => right.scaleNew(u).add(down.scaleNew(v)).add(centre)
   const corners = [new Vec2(x0, y0), new Vec2(x1, y0), new Vec2(x1, y1), new Vec2(x0, y1)]
@@ -53,7 +52,7 @@ const buildSquare = (grid, bounds, add) => {
 const buildTriangular = (grid, bounds, add) => {
   const rowHeight = (checkPositive("side", grid.side) * Math.sqrt(3)) / 2
   // Three families of parallel lines through the centre, 60° apart.
-  for (const turn of [0, 60, 120]) {
+  for (const turn of [0, TAU / 6, TAU / 3]) {
     const turned = { ...grid, rotation: grid.rotation + turn }
     const { toPage, u0, u1, v0, v1 } = localFrame(turned, bounds)
     for (let j = Math.ceil(v0 / rowHeight); j * rowHeight <= v1; j++)
@@ -86,7 +85,7 @@ const buildHexagonal = (grid, bounds, add) => {
 
 /** @type {Build} */
 const buildConcentric = ({ x, y, rings, spacing, inner }, bounds, add) => {
-  checkCount("rings", rings)
+  checkWhole("rings", rings, 0)
   checkPositive("spacing", spacing)
   checkNotNegative("inner", inner)
   const centre = new Vec2(x, y)
@@ -99,12 +98,12 @@ const buildConcentric = ({ x, y, rings, spacing, inner }, bounds, add) => {
 /** @type {Build} */
 const buildPolar = (grid, bounds, add) => {
   const { x, y, rings, spacing, inner, spokes, rotation } = grid
-  checkCount("spokes", spokes)
+  checkWhole("spokes", spokes, 0)
   buildConcentric(grid, bounds, add)
   const outer = inner + rings * spacing
   const centre = new Vec2(x, y)
   for (let i = 0; i < spokes; i++) {
-    const dir = new Vec2(1, 0).rotate((i / spokes) * TAU + degToRad(rotation))
+    const dir = new Vec2(1, 0).rotate((i / spokes) * TAU + rotation)
     add(line(dir.scaleNew(inner).add(centre), dir.scaleNew(outer).add(centre)))
   }
 }

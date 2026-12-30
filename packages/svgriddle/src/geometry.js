@@ -1,5 +1,5 @@
+import { checkNumber, checkPositive } from "@liamegan1/shared"
 import { Vec2 } from "wtc-math"
-import { checkNumber, checkPositive } from "./options.js"
 
 /**
  * @typedef {import("./index.js").Bounds} Bounds

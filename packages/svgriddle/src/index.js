@@ -23,7 +23,7 @@
  * @property {number} min Suggested minimum. Not enforced.
  * @property {number} max Suggested maximum. Not enforced.
  * @property {number} step Suggested step. A step of 1 means whole numbers.
- * @property {string} unit `mm`, `°`, or empty for a count.
+ * @property {string} unit `mm`, `rad`, or empty for a count.
  */
 
 /**
@@ -32,7 +32,7 @@
  * @property {"square"} type The kind of grid.
  * @property {number} cellWidth Distance between lines, across the grid.
  * @property {number} cellHeight Distance between lines, down the grid.
- * @property {number} rotation Degrees, clockwise on screen.
+ * @property {number} rotation Radians, clockwise on screen.
  * @property {number} [x] Centre. Leave it out for the middle of the page.
  * @property {number} [y] Centre. Leave it out for the middle of the page.
  */
@@ -42,7 +42,7 @@
  *   A grid of equilateral triangles.
  * @property {"triangular"} type The kind of grid.
  * @property {number} side Length of a triangle's side.
- * @property {number} rotation Degrees, clockwise on screen.
+ * @property {number} rotation Radians, clockwise on screen.
  * @property {number} [x] Centre. Leave it out for the middle of the page.
  * @property {number} [y] Centre. Leave it out for the middle of the page.
  */
@@ -52,7 +52,7 @@
  *   A grid of regular hexagons.
  * @property {"hexagonal"} type The kind of grid.
  * @property {number} side Length of a hexagon's side.
- * @property {number} rotation Degrees, clockwise on screen.
+ * @property {number} rotation Radians, clockwise on screen.
  * @property {number} [x] Centre. Leave it out for the middle of the page.
  * @property {number} [y] Centre. Leave it out for the middle of the page.
  */
@@ -76,7 +76,7 @@
  * @property {number} spacing Distance between circles.
  * @property {number} inner Radius of the innermost circle, where the spokes start.
  * @property {number} spokes Whole number of spokes.
- * @property {number} rotation Degrees, clockwise on screen.
+ * @property {number} rotation Radians, clockwise on screen.
  * @property {number} [x] Centre. Leave it out for the middle of the page.
  * @property {number} [y] Centre. Leave it out for the middle of the page.
  */

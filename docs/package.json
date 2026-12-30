@@ -12,6 +12,7 @@
     "api:penup": "typedoc --options penup/typedoc.json",
     "api:scatter": "typedoc --options scatter/typedoc.json",
     "api:svgriddle": "typedoc --options svgriddle/typedoc.json",
+    "api:turtleman": "typedoc --options turtleman/typedoc.json",
     "dev": "pnpm run api && vitepress dev",
     "build": "pnpm run api && vitepress build",
     "preview": "vitepress preview"
@@ -25,6 +26,7 @@
     "@liamegan1/scatter": "workspace:^",
     "contourist": "workspace:^",
     "svgriddle": "workspace:^",
+    "turtleman": "workspace:^",
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.14.1",
     "typedoc-vitepress-theme": "^1.1.4",

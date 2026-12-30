@@ -1,6 +1,6 @@
-import { between } from "@liamegan1/shared"
+import { between } from "./lines.js"
 
-/** @typedef {import("./index.js").Line} Line */
+/** @typedef {import("./lines.js").Line} Line */
 /** @typedef {{x0: number, y0: number, x1: number, y1: number}} Box */
 
 // Share of the page's size that lines can stray over the edge, so rounding errors can't

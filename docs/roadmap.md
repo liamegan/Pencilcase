@@ -19,7 +19,6 @@ Both are hard, because a shape can split or vanish as it changes. Until then, [C
 
 [Scatter](/scatter/) spreads points and packs circles now. Packing motifs of any shape would come next, so that they fit together closely.
 
-## Existing projects
+## Drawer
 
-- **[Turtleman](https://github.com/liamegan/Turtleman)**, for turtle graphics, would move here and keep its name on npm. It would gain tests and types, and return its lines as points.
-- **Drawer** would stay a separate project that builds on these packages. It adds sheets, pens, 3D and hiding lines behind others.
+Drawer would stay a separate project that builds on these packages. It adds sheets, pens, 3D and hiding lines behind others.

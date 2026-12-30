@@ -1,0 +1,13 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "extends": [
+    "../typedoc.base.json"
+  ],
+  "name": "Turtleman",
+  "entryPoints": [
+    "../../packages/turtleman/src/index.js"
+  ],
+  "tsconfig": "../../packages/turtleman/tsconfig.json",
+  "out": "./api",
+  "docsRoot": "../"
+}

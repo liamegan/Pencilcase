@@ -239,4 +239,28 @@ export const packages: Package[] = [
       },
     ],
   },
+  {
+    name: "turtleman",
+    title: "Turtleman",
+    description: "Draw with turtle graphics, like Logo, and get the lines as plain points or SVG.",
+    sidebar: [
+      {
+        text: "Getting started",
+        items: [
+          { text: "Introduction", link: "/" },
+          { text: "Installation", link: "/getting-started/installation" },
+          { text: "Your first drawing", link: "/getting-started/first-drawing" },
+        ],
+      },
+      {
+        text: "Guides",
+        items: [
+          { text: "Moving", link: "/guides/moving" },
+          { text: "Commands as text", link: "/guides/commands" },
+          { text: "Using the lines", link: "/guides/lines" },
+          { text: "Upgrading to 2.0", link: "/guides/upgrading" },
+        ],
+      },
+    ],
+  },
 ]

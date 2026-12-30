@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grid plotter</title>
+    <meta name="description" content="Overlay grids, draw in the cells they make, and export the result for a pen plotter." />
+    <link rel="icon" href="../../docs/public/logo.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <aside id="panel" aria-label="Grid settings">
+      <header>
+        <h1>Grid plotter</h1>
+        <a href="https://liamegan.github.io/Pencilcase/">Pencilcase docs</a>
+      </header>
+    </aside>
+    <main>
+      <div id="toolbar"></div>
+      <svg id="canvas" role="img" aria-label="The page, with its combined grids and drawing"></svg>
+      <p id="status" role="status"></p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

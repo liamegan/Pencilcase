@@ -1,0 +1,19 @@
+{
+  "name": "grid-plotter",
+  "private": true,
+  "description": "A page for designing grids with SVGriddle, drawing in their cells and exporting files for a pen plotter.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "pnpm test",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@liamegan1/penup": "workspace:^",
+    "svgriddle": "workspace:^",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

@@ -101,6 +101,7 @@ export default defineConfig({
           activeMatch: `^/${name}/`,
         })),
       },
+      { text: "Grid plotter", link: "https://liamegan.github.io/Pencilcase/grid-plotter/" },
       { text: "Roadmap", link: "/roadmap" },
     ],
     sidebar,

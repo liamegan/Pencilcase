@@ -1,5 +1,13 @@
 # svgriddle
 
+## 2.0.0
+
+### Major Changes
+
+- [#18](https://github.com/liamegan/Pencilcase/pull/18) [`4e52024`](https://github.com/liamegan/Pencilcase/commit/4e52024f29d5d05ab5610e0b92f4004adde73aed) Thanks [@liamegan](https://github.com/liamegan)! - Grid `rotation` is now in radians, like the rest of Pencilcase. Multiply your old values by `Math.PI / 180`, including any in saved grids. In `gridParams`, rotation's range is in radians too, and its `unit` is `"rad"`.
+  
+  It's also published as a single file, `dist/index.js`, in place of the `src` folder. If you load it from a CDN by its path, change that. [Upgrading to 2.0](https://liamegan.github.io/Pencilcase/svgriddle/guides/upgrading) covers both.
+
 ## 1.1.0
 
 ### Minor Changes

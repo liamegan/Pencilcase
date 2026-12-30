@@ -72,6 +72,14 @@ Fill a shape with evenly spread points, or with circles that fit together. Reach
 
 [Read the Scatter docs](/scatter/)
 
+## Turtleman
+
+Draw with turtle graphics, like Logo. Reach for it when a drawing grows, repeats or branches, or when you're learning to draw with code.
+
+<Example src="turtleman/tree" label="A branching tree" :height="300" />
+
+[Read the Turtleman docs](/turtleman/)
+
 ## Together
 
 SVGriddle's cells are shapes, so Contourist can fill them. Here every cell of a grid has rings of its own:

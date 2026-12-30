@@ -291,11 +291,15 @@
 .example__controls input {
   accent-color: var(--vp-c-brand-1);
 }
-.example__controls select {
+.example__controls select,
+.example__controls textarea {
   padding: 2px 6px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 6px;
   background: var(--vp-c-bg);
+}
+.example__controls textarea {
+  font-family: var(--vp-font-family-mono);
 }
 /* The example's code sits straight under it, as one card */
 .example + div[class*='language-'],

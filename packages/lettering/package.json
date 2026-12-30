@@ -1,6 +1,6 @@
 {
   "name": "@liamegan1/lettering",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Write text as single pen strokes, as plain points for pen plotters, laser cutters and SVG.",
   "type": "module",
   "license": "MIT AND OFL-1.1",

@@ -5,12 +5,12 @@
 
 /**
  * @typedef {(x: number, y: number) => number} Surface
- *   A number for each point of the page, like the height of a landscape. {@link noise} makes one.
+ *   A number for each point of the page, like the height of a landscape. {@link noise} and {@link distance} make one.
  */
 
 /**
  * @typedef {(x: number, y: number) => readonly [number, number]} Field
- *   A direction for each point of the page, as `[dx, dy]`. Its length doesn't matter, except that lines stop where it's zero. {@link angles} and {@link curl} make one.
+ *   A direction for each point of the page, as `[dx, dy]`. Its length doesn't matter, except that lines stop where it's zero. {@link angles}, {@link curl} and {@link slope} make one.
  */
 
 /**
@@ -46,8 +46,8 @@
  */
 
 /**
- * @typedef {Object} CurlOptions
- *   How the surface's slope is measured.
+ * @typedef {Object} SurfaceOptions
+ *   How the surface is measured.
  * @property {number} [step=0.01] How far either side of a point to look. Use a smaller step if your whole page is only a few units across.
  */
 
@@ -70,5 +70,6 @@
  */
 
 export { around } from "./around.js"
-export { angles, curl, noise } from "./fields.js"
+export { distance } from "./distance.js"
+export { angles, curl, noise, slope } from "./fields.js"
 export { flow } from "./flow.js"

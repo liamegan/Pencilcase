@@ -19,7 +19,7 @@ const rocks = [
 // The rocks cross from cell to cell, so they can't be holes in each one.
 const stopAt = (x, y) => rocks.some(([cx, cy, r]) => Math.hypot(x - cx, y - cy) < r)
 
-// A slope flows straight across, and the noise makes it wander.
+// A steady tilt flows straight across, and the noise makes it wander.
 const hills = noise({ seed: 7, scale: 90 })
 const water = curl(around((x, y) => y + 25 * hills(x, y), rocks.map(circle), { reach: 15 }))
 

@@ -1,12 +1,14 @@
 # The functions
 
-There are five functions, and what one gives you goes into the next. {.lead}
+There are seven functions, and what one gives you goes into the next. {.lead}
 
 | Function | Takes | Gives you |
 | --- | --- | --- |
 | [`noise`](#noise) | a scale and a seed | a surface |
+| [`distance`](#distance) | a shape | a surface |
 | [`around`](#around) | a surface and some obstacles | a bent surface |
-| [`curl`](#curl) | a surface | a field |
+| [`curl`](#curl) | a surface | a field that runs along it |
+| [`slope`](#slope) | a surface | a field that runs up it |
 | [`angles`](#angles) | an angle, or a function that returns one | a field |
 | [`flow`](#flow) | a field and a shape | lines |
 
@@ -14,10 +16,10 @@ A **surface** gives a number for each point of the page, like the height of a la
 
 There are two ways through:
 
-- **From a surface:** `noise`, then `around` if there's something in the way, then `curl`, then `flow`.
+- **From a surface:** `noise` or `distance`, then `curl` or `slope`, then `flow`. Put `around` before `curl` if there's something in the way.
 - **From angles:** `angles`, then `flow`.
 
-The drawings below all use the same noise, so you can see what each step does to it.
+The drawings below use the same noise and the same circle, so you can see what each step does to them.
 
 ## noise
 
@@ -31,9 +33,21 @@ const hills = noise({ seed: 7, scale: 60 })
 
 [Your own noise](/flowlines/guides/noise) covers building on it or replacing it. All its options are in [the reference](/flowlines/api/functions/noise).
 
+## distance
+
+Makes a surface from a shape: how far each point is from its edge. It's negative inside, so the smallest dots are in the middle:
+
+<Example src="flowlines/show-distance" label="Dots that get bigger further from a circle's centre" :height="260" />
+
+```js
+const edge = distance([rock])
+```
+
+Use it to draw lines that follow a shape's edge, or stand out from it. See [Normals](/flowlines/guides/normals) or [the reference](/flowlines/api/functions/distance).
+
 ## around
 
-Bends a surface near obstacles, so that the ground is level all the way round each one's edge. Compare the dots beside the circle with the ones above:
+Bends a surface near obstacles, so that the ground is level all the way round each one's edge. Compare the dots beside the circle with the same place in the noise:
 
 <Example src="flowlines/show-around" label="The same dots, evened out around a circle" :height="260" />
 
@@ -54,6 +68,18 @@ const field = curl(hills)
 ```
 
 Use it when you want lines that swirl and go round. See [Fields](/flowlines/guides/fields#from-a-surface) or [the reference](/flowlines/api/functions/curl).
+
+## slope
+
+Turns a surface into a field that runs straight uphill. Each arrow is a quarter turn from the one `curl` gives:
+
+<Example src="flowlines/show-slope" label="Arrows pointing up the hills of the noise" :height="260" />
+
+```js
+const field = slope(hills)
+```
+
+Use it with `distance` for lines that stand out from a shape, like fur. See [Normals](/flowlines/guides/normals) or [the reference](/flowlines/api/functions/slope).
 
 ## angles
 

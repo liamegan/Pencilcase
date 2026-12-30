@@ -14,6 +14,7 @@ Flowlines fills a shape with evenly spaced lines that follow noise, or any direc
 
 - **[Follows a field](/flowlines/guides/fields).** Use the noise that's built in, or write your own function.
 - **[Keeps lines evenly spaced](/flowlines/guides/spacing).** The spacing can change across the page, and lines can be broken into dashes.
+- **[Stands out from edges](/flowlines/guides/normals)**, like fur, or runs alongside them.
 - **[Flows round obstacles](/flowlines/guides/obstacles)**, like water round stones.
 
 It fills any shape made of loops, including [SVGriddle's cells](/svgriddle/cells/working-with-cells). The same input always gives the same lines.

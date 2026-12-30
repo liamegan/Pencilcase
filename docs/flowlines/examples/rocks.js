@@ -12,13 +12,13 @@ const circle = (cx, cy, r) =>
   })
 const rocks = [circle(48, 42, 14), circle(108, 60, 18), circle(132, 24, 7)]
 
-// A slope flows straight across, and the noise makes it wander.
+// A steady tilt flows straight across, and the noise makes it wander.
 const hills = noise({ seed: 4, scale: 70 })
-const slope = (x, y) => y + 12 * hills(x, y)
+const tilted = (x, y) => y + 12 * hills(x, y)
 
 export default (svg, controls) => {
   const redraw = (reach) => {
-    const field = curl(around(slope, rocks, { reach }))
+    const field = curl(around(tilted, rocks, { reach }))
     const lines = flow(field, { shape: [garden, ...rocks], spacing: 2 })
     draw(
       svg,

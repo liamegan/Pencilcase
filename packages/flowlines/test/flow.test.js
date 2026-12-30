@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest"
-import { angles, around, curl, flow, noise } from "../src/index.js"
+import { angles, around, curl, distance, flow, noise, slope } from "../src/index.js"
 
 const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]
 const circle = (cx, cy, r, n = 120) =>
@@ -147,6 +147,23 @@ describe("lines", () => {
   })
 })
 
+describe("normals", () => {
+  test("stand straight out from a shape's edge, and leave it alone", () => {
+    const edge = distance([circle(40, 40, 12)])
+    const fur = flow(slope(edge), {
+      shape: [box(0, 0, 80, 80), circle(40, 40, 12)],
+      spacing: (x, y) => (edge(x, y) < 10 ? 2 : Infinity),
+    })
+    expect(fur.length).toBeGreaterThan(30)
+    for (const { points } of fur) {
+      const [[ax, ay], [bx, by]] = [points[0], points.at(-1)]
+      const [out, across] = [(ax - 40) * (bx - ax) + (ay - 40) * (by - ay), (ax - 40) * (by - ay) - (ay - 40) * (bx - ax)]
+      expect(Math.abs(Math.atan2(across, out))).toBeLessThan(0.05)
+      expect(edge(bx, by)).toBeLessThan(11)
+    }
+  })
+})
+
 describe("options", () => {
   const shape = [box(0, 0, 40, 40)]
 
@@ -196,7 +213,7 @@ describe("options", () => {
 
   test("mistakes are explained", () => {
     expect(() => flow(3, { shape, spacing: 2 })).toThrow("field must be a function")
-    expect(() => flow(noise({ scale: 9 }), { shape, spacing: 2 })).toThrow("angles() or curl()")
+    expect(() => flow(noise({ scale: 9 }), { shape, spacing: 2 })).toThrow("angles(), curl() or slope()")
     expect(() => flow(swirls, { shape: shape[0], spacing: 2 })).toThrow("shape must be a list of loops")
     expect(() => flow(swirls, { shape })).toThrow("spacing")
     expect(() => flow(swirls, { shape, spacing: 0 })).toThrow(RangeError)

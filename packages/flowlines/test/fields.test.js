@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest"
-import { angles, around, curl, noise } from "../src/index.js"
+import { angles, around, curl, distance, noise, slope } from "../src/index.js"
 
 const circle = (cx, cy, r, n = 100) =>
   Array.from({ length: n }, (_, i) => {
@@ -7,7 +7,7 @@ const circle = (cx, cy, r, n = 100) =>
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)]
   })
 /** A surface whose curl flows evenly at an angle. */
-const slope = (angle) => (x, y) => y * Math.cos(angle) - x * Math.sin(angle)
+const tilt = (angle) => (x, y) => y * Math.cos(angle) - x * Math.sin(angle)
 
 /** The middle of each edge of a loop, with the way out of it. */
 const edgesOf = (loop) =>
@@ -48,7 +48,7 @@ describe("angles and curl", () => {
     expect(angles(Math.PI / 2)(3, 4)[1]).toBeCloseTo(1, 12)
     expect(angles((x) => x)(0.5, 0)).toEqual([Math.cos(0.5), Math.sin(0.5)])
     for (const angle of [0, 0.4, -1.2, 2.5]) {
-      const [dx, dy] = curl(slope(angle))(10, 20)
+      const [dx, dy] = curl(tilt(angle))(10, 20)
       expect(dx).toBeCloseTo(Math.cos(angle), 9)
       expect(dy).toBeCloseTo(Math.sin(angle), 9)
     }
@@ -64,7 +64,53 @@ describe("angles and curl", () => {
   test("explain what they need", () => {
     expect(() => curl(3)).toThrow("surface must be a function")
     expect(() => angles("up")).toThrow("angle must be a function")
-    expect(() => curl(slope(0), { step: 0 })).toThrow(RangeError)
+    expect(() => curl(tilt(0), { step: 0 })).toThrow(RangeError)
+  })
+})
+
+describe("slope and distance", () => {
+  test("slope runs uphill, at right angles to curl", () => {
+    const surface = (x, y) => Math.sin(x) * Math.cos(y / 2)
+    const [dx, dy] = slope(surface)(0.3, 1.2)
+    expect(dx).toBeCloseTo(Math.cos(0.3) * Math.cos(0.6), 4)
+    expect(dy).toBeCloseTo(-0.5 * Math.sin(0.3) * Math.sin(0.6), 4)
+    const [cx, cy] = curl(surface)(0.3, 1.2)
+    expect(cx * dx + cy * dy).toBeCloseTo(0, 12)
+  })
+
+  test("distance is exact everywhere, and negative inside", () => {
+    const shape = [circle(50, 50, 20, 41), circle(55, 48, 6, 7), circle(90, 90, 5, 300)]
+    const surface = distance(shape)
+    const edges = shape.flatMap((loop) => loop.map((a, i) => [a, loop[(i + 1) % loop.length]]))
+    let state = 7
+    const random = () => (state = (state * 16807) % 2147483647) / 2147483647
+    for (let i = 0; i < 1500; i++) {
+      const spread = i % 5 ? 120 : 5000
+      const [x, y] = [60 + (random() - 0.5) * spread, 60 + (random() - 0.5) * spread]
+      let nearest = Infinity
+      let inside = false
+      for (const [[ax, ay], [bx, by]] of edges) {
+        const [ex, ey] = [bx - ax, by - ay]
+        const t = Math.min(1, Math.max(0, ((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey)))
+        nearest = Math.min(nearest, Math.hypot(x - ax - ex * t, y - ay - ey * t))
+        if (ay > y !== by > y && x < ax + ((y - ay) / ey) * ex) inside = !inside
+      }
+      expect(surface(x, y)).toBeCloseTo(inside ? -nearest : nearest, 8)
+    }
+  })
+
+  test("together they point straight out, on both sides of the edge", () => {
+    const normals = slope(distance([[[0, 0], [40, 0], [40, 40], [0, 40]]]))
+    for (const x of [-5, -0.001, 0.001, 5]) {
+      const [dx, dy] = normals(x, 20)
+      expect(dx).toBeCloseTo(-1, 6)
+      expect(dy).toBeCloseTo(0, 6)
+    }
+  })
+
+  test("an empty shape is infinitely far away", () => {
+    expect(distance([])(3, 4)).toBe(Infinity)
+    expect(() => distance(circle(5, 5, 5))).toThrow("Put a single one in a list")
   })
 })
 
@@ -72,7 +118,7 @@ describe("around", () => {
   test("runs the flow along each edge, and not through it", () => {
     const rocks = [circle(60, 60, 15), circle(120, 70, 10, 7)]
     for (const angle of [0, 0.7]) {
-      const field = curl(around(slope(angle), rocks, { reach: 8 }))
+      const field = curl(around(tilt(angle), rocks, { reach: 8 }))
       for (const rock of rocks) {
         let along = 0
         for (const { x, y, nx, ny } of edgesOf(rock)) {
@@ -99,7 +145,7 @@ describe("around", () => {
   })
 
   test("leaves the surface alone beyond its reach", () => {
-    const open = slope(0.3)
+    const open = tilt(0.3)
     const bent = around(open, [circle(50, 50, 12)], { reach: 6 })
     let changed = 0
     for (let x = 0.5; x < 100; x += 2.3)
@@ -112,7 +158,7 @@ describe("around", () => {
   })
 
   test("lets flow through a gap, and joins obstacles that overlap", () => {
-    const open = slope(0)
+    const open = tilt(0)
     const heights = (surface, loop) => edgesOf(loop).map(({ x, y }) => surface(x, y))
     const spread = (values) => Math.max(...values) - Math.min(...values)
 
@@ -129,7 +175,7 @@ describe("around", () => {
 
   test("changes smoothly everywhere, even inside an obstacle between two others", () => {
     const slab = (x, width) => [[x, 90], [x + width, 90], [x + width, 120], [x, 120]]
-    const surface = around(slope(Math.PI / 2), [slab(90, 9), slab(100, 2), slab(103, 9)], { reach: 20 })
+    const surface = around(tilt(Math.PI / 2), [slab(90, 9), slab(100, 2), slab(103, 9)], { reach: 20 })
     let last = surface(85, 105)
     for (let x = 85; x < 118; x += 0.005) {
       const value = surface(x, 105)
@@ -139,7 +185,7 @@ describe("around", () => {
   })
 
   test("takes loops, shapes with holes, and nothing at all", () => {
-    const open = slope(0)
+    const open = tilt(0)
     expect(around(open, [], { reach: 5 })).toBe(open)
     const loop = circle(50, 50, 20)
     const forms = [loop, { points: loop, closed: true }, [loop], [loop, circle(50, 50, 5)]]
@@ -149,8 +195,8 @@ describe("around", () => {
 
   test("explains what it needs", () => {
     const loop = circle(50, 50, 20)
-    expect(() => around(slope(0), loop, { reach: 5 })).toThrow("Put a single one in a list")
-    expect(() => around(slope(0), [loop])).toThrow("reach")
-    expect(() => around(slope(0), [{ points: loop }], { reach: 5 })).toThrow("obstacles[0][0] is an open line")
+    expect(() => around(tilt(0), loop, { reach: 5 })).toThrow("Put a single one in a list")
+    expect(() => around(tilt(0), [loop])).toThrow("reach")
+    expect(() => around(tilt(0), [{ points: loop }], { reach: 5 })).toThrow("obstacles[0][0] is an open line")
   })
 })

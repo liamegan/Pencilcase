@@ -16,7 +16,7 @@ const field = curl(around(hills, rocks, { reach: 12 }))
 
 `reach` is how far from an obstacle the flow starts to bend. A small reach squeezes lines close to its edge. A larger one is gentler.
 
-It can't bend a field made with `angles`, as that has no surface.
+It can't bend a field made with `angles`, as that has no surface. With `slope`, lines meet the obstacle [head-on](/flowlines/guides/normals#with-obstacles).
 
 ## Leave the obstacles empty
 

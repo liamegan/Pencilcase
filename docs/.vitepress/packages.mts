@@ -120,6 +120,7 @@ export const packages: Package[] = [
           { text: "Your own noise", link: "/guides/noise" },
           { text: "Spacing", link: "/guides/spacing" },
           { text: "Obstacles", link: "/guides/obstacles" },
+          { text: "Normals", link: "/guides/normals" },
         ],
       },
     ],

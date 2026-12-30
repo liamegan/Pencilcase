@@ -46,11 +46,13 @@ A field is any function that takes `(x, y)` and returns a direction, as `[dx, dy
 
 - **`angles(angle)`** takes a number in radians, or a function of `(x, y)` that returns one. 0 points right, and larger angles turn clockwise on screen.
 - **`curl(surface, { step })`** follows the contours of a surface, which is any function of `(x, y)` that returns a number.
+- **`slope(surface, { step })`** runs straight uphill, at right angles to `curl`.
 
 These make surfaces:
 
 - **`noise({ scale, seed, octaves })`** gives smooth hills, from about -1 to 1.
 - **`around(surface, obstacles, { reach })`** bends a surface, so that its `curl` flows round obstacles.
+- **`distance(shape)`** is how far each point is from a shape's edge, and negative inside. Its `slope` stands straight out from the edge, like fur.
 
 Everything is worked out the same way each time, so the same input always gives the same lines.
 

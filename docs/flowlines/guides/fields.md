@@ -27,14 +27,16 @@ Lines from angles can run together or fan out. Some stop where they get too clos
 
 [`curl`](/flowlines/api/functions/curl) follows the contours of a surface, which is any function that returns a number for each point. Lines from it don't run into a point or out of one. They go round, or carry on to the edge.
 
-Add surfaces together to mix them. A slope flows straight across, and noise makes it wander:
+Add surfaces together to mix them. A steady tilt flows straight across, and noise makes it wander:
 
 ```js
-const slope = (x, y) => y + 25 * hills(x, y)
-curl(slope)
+const tilted = (x, y) => y + 25 * hills(x, y)
+curl(tilted)
 ```
 
 A larger number than 25 wanders more, until the flow breaks up into swirls.
+
+[`slope`](/flowlines/api/functions/slope) goes straight up and down a surface instead, at right angles to `curl`. [Normals](/flowlines/guides/normals) covers that, and how to use it with a shape's edge.
 
 ## Noise
 

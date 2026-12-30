@@ -88,7 +88,7 @@ const resolveHatch = (name, given, defaults) => {
   const hatch = fill(name, given, defaults)
   checkPositive(`${name}.spacing`, hatch.spacing)
   checkPositive(`${name}.length`, hatch.length)
-  checkNumber(`${name}.angle`, hatch.angle, (v) => Math.abs(v) < 90, "between -90 and 90")
+  checkNumber(`${name}.angle`, hatch.angle, (v) => Math.abs(v) < Math.PI / 2, "between -π/2 and π/2")
   checkBetween(`${name}.jitter`, hatch.jitter)
   return hatch
 }
@@ -148,9 +148,9 @@ const resolveOptions = (options) => {
   if (top.from !== "outline") {
     if (typeof top.from !== "object")
       throw new TypeError(`from must be "outline" or an object with a facing, not ${String(top.from)}.`)
-    sides = fill("from", top.from, { facing: 0, spread: 60, obstacle: false, stopAtWalls: true })
+    sides = fill("from", top.from, { facing: 0, spread: Math.PI / 3, obstacle: false, stopAtWalls: true })
     checkNumber("from.facing", sides.facing)
-    checkBetween("from.spread", sides.spread, 0, 180)
+    checkNumber("from.spread", sides.spread, (v) => v >= 0 && v <= Math.PI, "from 0 to π")
     if (draw.includes("spiral"))
       throw new RangeError(`A spiral needs closed rings to join, so it only works with from: "outline".`)
     if (top.smooth) throw new RangeError(`smooth only works with from: "outline".`)

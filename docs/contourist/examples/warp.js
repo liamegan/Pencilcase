@@ -5,7 +5,7 @@ const shape = fromPolygons([[[30, 30], [130, 20], [120, 45], [40, 50]]])
 const { lines } = trace(shape, {
   ...page,
   spacing: 9,
-  from: { facing: 0, spread: 45, stopAtWalls: false },
+  from: { facing: 0, spread: Math.PI / 4, stopAtWalls: false },
 })
 
 // One leaf, drawn flat: x along the line, and y up from it.

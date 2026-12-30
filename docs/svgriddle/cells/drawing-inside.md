@@ -18,9 +18,18 @@ Curves become short straight lines. They stray from the true curve by at most 0.
 cell.polygons(0.01) // smoother, with more points
 ```
 
-## Hatching
+## Hatching and clipping
 
-To hatch a cell, find where each line crosses its loops and draw every other gap. Because holes are loops too, they're left empty without any extra work.
+[Cutout](/cutout/) takes a cell's points. It fills the cell with lines, or cuts your own lines to fit, and leaves holes empty:
+
+```js
+import { clip, hatch } from "@liamegan1/cutout"
+
+hatch(cell.polygons(), { spacing: 1.6, angle: 0.7 })
+clip(lines, cell.polygons())
+```
+
+The example at the top hatches every cell:
 
 <<< @/svgriddle/examples/hatch.js
 
@@ -47,4 +56,4 @@ In an SVG on screen, a cell's path works as a `clipPath`:
 <image href="photo.jpg" clip-path="url(#cell)" />`
 ```
 
-Plotters ignore clip paths and draw everything, so hatch or cut the lines instead. Built-in clipping and hatching are on the [roadmap](/svgriddle/roadmap).
+Plotters ignore clip paths and draw everything, so [cut the lines](#hatching-and-clipping) instead.

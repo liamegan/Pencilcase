@@ -193,7 +193,7 @@ class Line {
       along,
       tangent: [cos, sin],
       normal: [sin, -cos],
-      angle: (wrapTurn(angle) * 180) / Math.PI,
+      angle: wrapTurn(angle),
       curvature,
     }
   }
@@ -259,7 +259,7 @@ class Line {
       align: /** @type {"start" | "center" | "end" | "justify"} */ ("start"),
       from: 0,
       across: 0,
-      maxTurn: 360,
+      maxTurn: 2 * Math.PI,
       repeat: false,
     })
     if (!Array.isArray(widths)) throw new TypeError("widths must be a list of numbers.")
@@ -267,7 +267,7 @@ class Line {
     checkNumber("gap", gap)
     checkNumber("from", from)
     checkNumber("across", across)
-    checkNotNegative("maxTurn", maxTurn)
+    checkNumber("maxTurn", maxTurn, (v) => v >= 0 && v <= 2 * Math.PI, "from 0 to 2π")
     if (!["start", "center", "end", "justify"].includes(align))
       throw new RangeError(`align must be start, center, end or justify, not ${String(align)}.`)
     if (!widths.length) return []
@@ -303,14 +303,13 @@ class Line {
     const spare = room - total - spacing * (items.length - 1)
     const lead = align === "center" ? spare / 2 : align === "end" ? spare : 0
 
-    const limit = (maxTurn * Math.PI) / 180
     /** @type {Placed[]} */
     const placed = []
     let at = from + lead
     for (const { width, index } of items) {
       // Move on until it's clear of any bend that's too tight.
       const nudge = Math.max(width, length / 500) / 8
-      while (maxTurn < 360 && at + width <= from + room + slack && swing(m, at, at + width) > limit) {
+      while (maxTurn < 2 * Math.PI && at + width <= from + room + slack && swing(m, at, at + width) > maxTurn) {
         at += nudge
       }
       if (at + width > from + room + slack) break
@@ -323,7 +322,7 @@ class Line {
           y,
           index,
           width,
-          transform: `translate(${round(x, 3)} ${round(y, 3)}) rotate(${round(middle.angle, 3)})`,
+          transform: `translate(${round(x, 3)} ${round(y, 3)}) rotate(${round((middle.angle * 180) / Math.PI, 3)})`,
         })
       }
       at += width + spacing

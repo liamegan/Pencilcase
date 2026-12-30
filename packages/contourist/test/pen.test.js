@@ -5,6 +5,9 @@ import fixtures from "./fixtures/pen.json"
 
 const shapeFrom = (name, size) => fromCoverage({ data: cover(name, size), width: size, height: size })
 
+/** The pen works in degrees. */
+const radians = (degrees) => (degrees * Math.PI) / 180
+
 /** The options that the inward-contours pen's settings amount to. */
 const optionsFrom = (o, obstacle) => {
   const s = {
@@ -12,7 +15,7 @@ const optionsFrom = (o, obstacle) => {
     noise: 0, wobbleStart: 0, wobbleEnd: 0, gapsStart: 0, gapsEnd: 0, gapSize: 25, ...o,
   }
   const hatchOf = (terms) => ({
-    spacing: terms.hatchSpacing, length: terms.hatchLength, angle: terms.hatchAngle, jitter: terms.hatchJitter,
+    spacing: terms.hatchSpacing, length: terms.hatchLength, angle: radians(terms.hatchAngle), jitter: terms.hatchJitter,
   })
   const kinds = (terms) => ["rings", "spiral", "hatching", "skeleton", "outline"].filter((k) => terms[k])
   return {
@@ -24,14 +27,14 @@ const optionsFrom = (o, obstacle) => {
     growth: s.growth,
     draw: kinds({ rings: true, ...s }),
     from: s.from
-      ? { facing: 0, spread: s.spread ?? 60, stopAtWalls: s.stopAtWalls ?? true, obstacle: s.obstacleSends }
+      ? { facing: 0, spread: radians(s.spread ?? 60), stopAtWalls: s.stopAtWalls ?? true, obstacle: s.obstacleSends }
       : "outline",
     obstacle,
     outside: s.outside && {
       draw: kinds(s.outside), spacing: s.outside.spacing, growth: 1, hatch: hatchOf(s.outside),
     },
     smooth: s.smooth,
-    twist: s.twist,
+    twist: s.twist && radians(s.twist),
     noise: { strength: s.noise, size: 180 },
     hatch: hatchOf(s),
     prune: 20,

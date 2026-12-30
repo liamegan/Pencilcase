@@ -23,14 +23,14 @@ The transform puts the middle of the thing's base on the line. Draw it centred o
 | `from` | Where to begin. |
 | `across` | Lifts them off the line. |
 | `repeat` | Starts the list again until the line is full. |
-| `maxTurn` | Skips bends tighter than this many degrees. |
+| `maxTurn` | Skips bends tighter than this many radians. |
 
 Things that don't fit are left out, so check the length of the result if you need them all.
 
 ## Keeping text readable
 
-- **Upside down?** Use `line.reversed()`. To choose for each line, look at the angle in the middle: `Math.abs(line.at(line.length / 2).angle) > 90`.
-- **Piling up at corners?** Set `maxTurn`. Around 50 suits most text.
+- **Upside down?** Use `line.reversed()`. To choose for each line, look at the angle in the middle: `Math.abs(line.at(line.length / 2).angle) > Math.PI / 2`.
+- **Piling up at corners?** Set `maxTurn`. Around 0.9 suits most text.
 - **Too tall?** `line.gap` is the distance to the next line. On a reversed line it's below the text, not above.
 - **Letters too close?** Measure the font you're drawing with. Contourist knows nothing about fonts, so it only has the widths you give it.
 

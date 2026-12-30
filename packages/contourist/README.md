@@ -36,7 +36,7 @@ const widths = letters.map(() => 3) // measure these with your own font
 const text = drawing.lines.flatMap((line) =>
   line
     .reversed() // so it reads from the outside
-    .place(widths, { repeat: true, maxTurn: 50 })
+    .place(widths, { repeat: true, maxTurn: 0.9 })
     .map(({ index, transform }) => `<text transform="${transform}">${letters[index]}</text>`)
 )
 ```

@@ -43,10 +43,9 @@ const SIDE_GAP = 1.45
  */
 const pickSides = (segments, { cols }, obstacle, { facing, spread, obstacle: obstacleSends }) => {
   const { coords, cells } = segments
-  const angle = (facing * Math.PI) / 180
-  const aimX = Math.sin(angle)
-  const aimY = -Math.cos(angle)
-  const least = Math.cos((spread * Math.PI) / 180) - 1e-6
+  const aimX = Math.sin(facing)
+  const aimY = -Math.cos(facing)
+  const least = Math.cos(spread) - 1e-6
   const picked = new Uint8Array(cells.length)
   const forward = new Float32Array(cells.length * 2)
   const tips = new Uint8Array(cells.length)

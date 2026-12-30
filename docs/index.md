@@ -24,6 +24,14 @@ Turn any shape into contour lines, waves, spirals and hatching, then draw letter
 
 [Read the Contourist docs](/contourist/)
 
+## Cutout
+
+Cut lines to any shape, or fill it with hatching. Reach for it when artwork should stop at an edge.
+
+<Example src="cutout/clip" label="Waves cut to the inside or the outside of a star" :height="300" />
+
+[Read the Cutout docs](/cutout/)
+
 ## Penup
 
 Get lines ready for a pen plotter: tidy them, order them to save time, and write an SVG with a layer for each pen. Reach for it when a drawing is finished and you want it on paper.

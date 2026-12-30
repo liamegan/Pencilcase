@@ -53,6 +53,29 @@ export const packages: Package[] = [
     ],
   },
   {
+    name: "cutout",
+    title: "Cutout",
+    description: "Cut lines to any shape, or fill it with hatching, as plain points for pen plotters and SVG.",
+    sidebar: [
+      {
+        text: "Getting started",
+        items: [
+          { text: "Introduction", link: "/" },
+          { text: "Installation", link: "/getting-started/installation" },
+          { text: "Your first cutout", link: "/getting-started/first-cutout" },
+        ],
+      },
+      {
+        text: "Guides",
+        items: [
+          { text: "Shapes", link: "/guides/shapes" },
+          { text: "Clipping", link: "/guides/clipping" },
+          { text: "Hatching", link: "/guides/hatching" },
+        ],
+      },
+    ],
+  },
+  {
     name: "penup",
     title: "Penup",
     description:

@@ -24,8 +24,8 @@ describe("position and direction", () => {
 
   test("the direction turns smoothly between points", () => {
     const angles = round.every(0.5).map((p) => p.angle)
-    const steps = angles.slice(1).map((a, i) => Math.abs(((a - angles[i] + 540) % 360) - 180))
-    expect(Math.max(...steps)).toBeLessThan(0.7)
+    const steps = angles.slice(1).map((a, i) => Math.abs(((a - angles[i] + 3 * Math.PI) % (2 * Math.PI)) - Math.PI))
+    expect(Math.max(...steps)).toBeLessThan(0.0122)
   })
 
   test("on a straight line", () => {
@@ -36,8 +36,8 @@ describe("position and direction", () => {
 
   test("corners stay sharp, and a span rounds them off", () => {
     expect(square.at(99.9).angle).toBeCloseTo(0)
-    expect(square.at(100.1).angle).toBeCloseTo(90)
-    expect(square.at(100, 20).angle).toBeCloseTo(45)
+    expect(square.at(100.1).angle).toBeCloseTo(Math.PI / 2)
+    expect(square.at(100, 20).angle).toBeCloseTo(Math.PI / 4)
     expect(Math.abs(square.at(100, 20).curvature)).toBeCloseTo(Math.PI / 2 / 20)
   })
 
@@ -62,7 +62,7 @@ describe("position and direction", () => {
       const { x, y, normal } = line.at(line.length / 3)
       expect(radius([x + normal[0], y + normal[1]])).toBeLessThan(radius([x, y]))
     }
-    const from = { facing: 0, spread: 60, stopAtWalls: false }
+    const from = { facing: 0, spread: Math.PI / 3, stopAtWalls: false }
     const waves = trace(fromPolygons([box(50, 50, 150, 90)]), { ...page, from }).lines
     let checked = 0
     for (const line of waves) {
@@ -120,12 +120,12 @@ describe("place", () => {
     for (const { x, y, normal, transform, angle } of round.place(Array(20).fill(8), { across: 5 })) {
       expect(radius([x, y])).toBeCloseTo(45, 0)
       expect(normal[0]).toBeCloseTo((100 - x) / radius([x, y]), 2)
-      expect(transform).toBe(`translate(${+x.toFixed(3)} ${+y.toFixed(3)}) rotate(${+angle.toFixed(3)})`)
+      expect(transform).toBe(`translate(${+x.toFixed(3)} ${+y.toFixed(3)}) rotate(${+((angle * 180) / Math.PI).toFixed(3)})`)
     }
   })
 
   test("skips bends that are too tight", () => {
-    const placed = square.place(Array(30).fill(10), { maxTurn: 30 })
+    const placed = square.place(Array(30).fill(10), { maxTurn: Math.PI / 6 })
     expect(placed.length).toBeGreaterThan(25)
     for (const { along } of placed) {
       const toCorner = Math.abs(along - Math.round(along / 100) * 100)

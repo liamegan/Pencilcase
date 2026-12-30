@@ -6,18 +6,14 @@ Every package will swap artwork as plain points: lists of `[x, y]`, or `{ points
 
 SVGriddle has [a roadmap of its own](/svgriddle/roadmap).
 
-## Shape operations
+## More for Cutout
 
-For any shape, whether or not it came from a grid.
+[Cutout](/cutout/) clips and hatches shapes now. These would come next:
 
-- **Clip** keeps the parts of lines that fall inside a shape.
-- **Hatch** fills a shape with straight lines at any angle and spacing.
 - **Merge** joins shapes into one, without the lines between them.
 - **Inset** shrinks a shape, to leave a gap or allow for the pen's width.
 
-Clip and hatch come first. Merge and inset are harder, because a shape can split or vanish as it changes. Contourist's rings already step inwards from a shape, so inset may not need to be separate.
-
-SVGriddle's plans for [drawing inside cells](/svgriddle/roadmap#drawing-inside-cells) would build on these.
+Both are hard, because a shape can split or vanish as it changes. Until then, [Contourist's rings](/cutout/guides/shapes#from-contourist) can stand in for an inset.
 
 ## Single-line lettering
 

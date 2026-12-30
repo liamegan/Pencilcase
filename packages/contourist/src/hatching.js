@@ -11,8 +11,8 @@ import { makeTwist, phaseAt } from "./twist.js"
  * @typedef {import("./rings.js").Stroke} Stroke
  */
 
-// Degrees of lean between the extremes at full jitter.
-const LEAN_JITTER = 50
+// Radians of lean between the extremes at full jitter.
+const LEAN_JITTER = (50 * Math.PI) / 180
 
 /**
  * Short strokes that start on each ring and run up the field's slope.
@@ -80,7 +80,7 @@ const hatchStrokes = (values, walls, grid, rings, settings, side) => {
           ax + (bx - ax) * t,
           ay + (by - ay) * t,
           gap * hatch.length * (1 + random(2)),
-          ((hatch.angle + random(3) * LEAN_JITTER) * Math.PI) / 180
+          hatch.angle + random(3) * LEAN_JITTER
         )
         if (line.length > 1) lines.push(simplifyLine(line, tolerance))
       }

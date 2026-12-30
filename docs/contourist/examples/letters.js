@@ -18,7 +18,7 @@ export default (svg) => {
   svg.innerHTML = lines
     .flatMap((line) =>
       // Rings run anticlockwise, so turn them round for text that reads from outside.
-      line.reversed().place(widths, { repeat: true, maxTurn: 50 })
+      line.reversed().place(widths, { repeat: true, maxTurn: 0.9 })
     )
     .map(
       ({ index, transform }) =>

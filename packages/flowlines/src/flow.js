@@ -88,7 +88,7 @@ const flow = (field, options) => {
   const { x0, y0, x1, y1 } = bounds
   const sample = field((x0 + x1) / 2, (y0 + y1) / 2)
   if (typeof sample?.[0] !== "number")
-    throw new TypeError("field must return a direction, as [dx, dy]. Wrap a function that returns a number in angles() or curl().")
+    throw new TypeError("field must return a direction, as [dx, dy]. Wrap a function that returns a number in angles(), curl() or slope().")
 
   let smallest = Infinity
   for (let i = 0; i <= SAMPLES; i++)

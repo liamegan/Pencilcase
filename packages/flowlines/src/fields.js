@@ -1,10 +1,10 @@
 import { checkPositive, checkWhole, fill, noise as noiseAt } from "@liamegan1/shared"
 
 /**
- * @typedef {import("./index.js").CurlOptions} CurlOptions
  * @typedef {import("./index.js").Field} Field
  * @typedef {import("./index.js").NoiseOptions} NoiseOptions
  * @typedef {import("./index.js").Surface} Surface
+ * @typedef {import("./index.js").SurfaceOptions} SurfaceOptions
  */
 
 /** @type {(name: string, value: unknown) => void} */
@@ -60,23 +60,40 @@ const angles = (angle) => {
 }
 
 /**
+ * A field that runs straight uphill, at right angles to a surface's contours. With
+ * {@link distance}, that's straight out from a shape's edge.
+ * @param {Surface} surface
+ * @param {SurfaceOptions} [options]
+ * @returns {Field}
+ * @throws {RangeError} A `RangeError` when `step` isn't above 0.
+ * @throws {TypeError} A `TypeError` when `surface` isn't a function, or an option isn't known.
+ */
+const slope = (surface, options) => {
+  checkFunction("surface", surface)
+  const { step } = fill("options", options, { step: 0.01 })
+  checkPositive("step", step)
+  return (x, y) => [
+    (surface(x + step, y) - surface(x - step, y)) / (2 * step),
+    (surface(x, y + step) - surface(x, y - step)) / (2 * step),
+  ]
+}
+
+/**
  * A field that runs along a surface's contours, like paths that stay level round a hill.
  * Lines that follow it never bunch up or spread out as they go, except where the surface
  * gets steeper or flatter.
  * @param {Surface} surface
- * @param {CurlOptions} [options]
+ * @param {SurfaceOptions} [options]
  * @returns {Field}
  * @throws {RangeError} A `RangeError` when `step` isn't above 0.
  * @throws {TypeError} A `TypeError` when `surface` isn't a function, or an option isn't known.
  */
 const curl = (surface, options) => {
-  checkFunction("surface", surface)
-  const { step } = fill("options", options, { step: 0.01 })
-  checkPositive("step", step)
-  return (x, y) => [
-    (surface(x, y + step) - surface(x, y - step)) / (2 * step),
-    (surface(x - step, y) - surface(x + step, y)) / (2 * step),
-  ]
+  const uphill = slope(surface, options)
+  return (x, y) => {
+    const [dx, dy] = uphill(x, y)
+    return [dy, -dx]
+  }
 }
 
-export { angles, checkFunction, curl, noise }
+export { angles, checkFunction, curl, noise, slope }

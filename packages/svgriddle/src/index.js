@@ -121,6 +121,25 @@
  */
 
 /**
+ * @typedef {Object} Circle
+ *   A circle inside a cell or a merged shape.
+ * @property {[number, number]} centre Its middle.
+ * @property {number} radius Distance from its middle to its edge.
+ */
+
+/**
+ * @typedef {Object} Shape
+ *   Several cells joined into one area. It isn't one of the grid's cells, so it has no `id`.
+ * @property {number} area With any holes taken out.
+ * @property {Bounds} bounds The smallest rectangle around all of it.
+ * @property {[number, number]} point A point inside, clear of the edges and holes.
+ * @property {() => string} path SVG path data for its outlines and holes. Fill it with `fill-rule="evenodd"`.
+ * @property {(x: number, y: number) => boolean} contains Whether a point is inside, and not in a hole.
+ * @property {(flatness?: number) => Array<Array<[number, number]>>} polygons Every outline and hole, as lists of points. Outlines run clockwise on screen, and holes the other way. Arcs become straight lines that stray from the curve by at most `flatness`, 0.1 by default.
+ * @property {() => Circle} inscribedCircle The largest circle that fits inside. It isn't kept, so save it if you need it again.
+ */
+
+/**
  * @typedef {Object} Cell
  *   One enclosed region of a combined grid.
  * @property {number} id Its index in `cells`. It changes whenever the grids do, so save `point` instead.
@@ -131,6 +150,7 @@
  * @property {() => Cell[]} neighbours The cells that share an edge with this one, including across a hole's edge. Touching at a corner doesn't count.
  * @property {(x: number, y: number) => boolean} contains Whether a point is inside the cell, and not in a hole.
  * @property {(flatness?: number) => Array<Array<[number, number]>>} polygons The outline, then any holes, as lists of points. Arcs become straight lines that stray from the curve by at most `flatness`, 0.1 by default. The first point isn't repeated at the end.
+ * @property {() => Circle} inscribedCircle The largest circle that fits inside. It isn't kept, so save it if you need it again.
  */
 
 /**
@@ -153,6 +173,7 @@
  * @property {Cell[]} cells Every enclosed region.
  * @property {Vertex[]} vertices Every point where lines meet or end.
  * @property {(x: number, y: number) => Cell | null} cellAt The cell at a point, or null when it's off the page or in the margin.
+ * @property {(cells: Iterable<Cell>) => Shape} merge Joins cells into one shape, without the lines between them. The cells don't have to touch. Throws a `RangeError` when there are none, and a `TypeError` for another grid's cells.
  * @property {() => string} path SVG path data for every line, page edges included. Best for showing the grid on screen.
  * @property {(cells?: Iterable<Cell>) => string[]} strokes The lines joined into long strokes for a pen plotter, one path data string each. No line is drawn twice. Pass cells to get only their edges.
  * @property {(cells?: Iterable<Cell>, flatness?: number) => StrokeLine[]} strokeLines The same strokes as lists of points, for code that works on points. Arcs become straight lines that stray from the curve by at most `flatness`, 0.1 by default.

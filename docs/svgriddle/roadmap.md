@@ -1,40 +1,8 @@
 # Roadmap
 
-What might come after version 1. Nothing here is available yet, and the names may change. {.lead}
+What might come next. Nothing here is available yet, and the names may change. {.lead}
 
 For new packages, see the [Pencilcase roadmap](/roadmap).
-
-## Combining cells
-
-- **`grid.merge(cells)`** joins cells into one `Shape`, without the lines between them. Use it to draw a clean silhouette, or to run artwork across several cells without a break at each line.
-
-### The `Shape` interface
-
-A `Shape` is any area enclosed by the grid's lines. A merged shape is a `Shape`, and a `Cell` becomes a `Shape` that also has an `id` and `neighbours()`.
-
-| Member | For a merged shape |
-| --- | --- |
-| `area` | The total area of its cells. |
-| `bounds` | The smallest rectangle around all of it. |
-| `point` | A point inside, clear of the edges and holes. |
-| `path()` | SVG path data for its outlines and holes, to fill with `fill-rule="evenodd"`. |
-| `contains(x, y)` | Whether a point is inside, and not in a hole. |
-| `polygons(flatness)` | Its outlines and holes as lists of points. |
-
-The methods in [Drawing inside cells](#drawing-inside-cells) would belong to `Shape` too, so they'd work on single cells and merged ones.
-
-- **A merged shape isn't one of the grid's cells.** It has no `id` and isn't in `grid.cells`, and `cellAt()` still returns the original cells.
-- **The cells don't have to touch.** Separate groups give one shape with several outlines. `polygons()` returns the outline first and then any holes, so it needs a way to tell several outlines from holes. That isn't decided yet.
-- **To save one, save the `point` of each original cell.** Find the cells again with `cellAt()`, then merge them. The shape's own `point` doesn't say which cells went into it.
-
-## Drawing inside cells
-
-These would work on merged shapes as well as single cells. To clip or hatch, use [Cutout](/cutout/), which takes a cell's `polygons()`.
-
-- **`cell.inset(distance)`** shrinks a cell, to leave a gap or allow for the pen's width. It's the harder of these, because a cell can split or vanish as it shrinks.
-- **`cell.inscribedCircle()`** finds the largest circle that fits, for placing motifs or labels.
-
-Until then, [Drawing inside cells](/svgriddle/cells/drawing-inside) shows how to do some of this with `polygons()` and `contains()`.
 
 ## Points and edges
 

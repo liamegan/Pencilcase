@@ -90,14 +90,14 @@ This page needs no build step. The import map tells the browser where to find bo
 
 | Export | What it does |
 | --- | --- |
-| `combine(grids, options)` | Overlays grids and returns `cells`, `vertices`, `cellAt(x, y)`, `path()`, `strokes(cells?)` and `strokeLines(cells?, flatness?)`. |
+| `combine(grids, options)` | Overlays grids and returns `cells`, `vertices`, `cellAt(x, y)`, `merge(cells)`, `path()`, `strokes(cells?)` and `strokeLines(cells?, flatness?)`. |
 | `square()`, `triangular()`, `hexagonal()`, `concentric()`, `polar()` | Describe a grid as a plain, JSON-safe object. |
 | `gridPath(grid, options)` | Path data for one grid, without combining. Quick enough to call while dragging. |
 | `gridParams` | Each grid's parameters, with defaults, ranges, steps and units, for building controls. |
 | `segment()`, `arc()` | The lines and curves a custom grid is made of. |
 | `TooDenseError` | Thrown when the grids are too fine to combine. |
 
-Each cell has an `id`, `area`, `bounds`, a `point` inside it, `path()`, `neighbours()`, `contains(x, y)` and `polygons(flatness?)`.
+Each cell has an `id`, `area`, `bounds`, a `point` inside it, `path()`, `neighbours()`, `contains(x, y)`, `polygons(flatness?)` and `inscribedCircle()`. `merge(cells)` joins cells into one shape with all of these, apart from `id` and `neighbours()`.
 
 `options` needs a `width` and `height`, and takes a `margin`, `tolerance`, `maxPrimitives`, `maxVertices` and custom grid `types`.
 

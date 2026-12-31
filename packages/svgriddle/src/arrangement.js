@@ -25,6 +25,7 @@ import { TooDenseError } from "./errors.js"
  * @property {Vertex[]} vertices
  * @property {Edge[]} edges
  * @property {Region[]} regions
+ * @property {Int32Array} next The half-edge that follows each one round its cell.
  * @property {(x: number, y: number) => number} findRegion Gives an index, or -1.
  */
 
@@ -232,8 +233,11 @@ const signedArea = (vertices, e) => {
   return (e.r * (e.r * e.span + e.cx * dx - e.cy * dy)) / 2
 }
 
-/** @type {(vertices: Vertex[], edges: Edge[]) => Array<{loop: Loop, area: number}>} */
-const traceLoops = (vertices, edges) => {
+/**
+ * The half-edge to follow each one with, to keep to the same cell.
+ * @type {(vertices: Vertex[], edges: Edge[]) => Int32Array}
+ */
+const orderHalfEdges = (vertices, edges) => {
   /** @type {number[][]} */
   const outgoing = vertices.map(() => [])
   for (let h = 0; h < edges.length * 2; h++) outgoing[startOf(edges, h)].push(h)
@@ -255,7 +259,11 @@ const traceLoops = (vertices, edges) => {
       next[h ^ 1] = sorted[(i + sorted.length - 1) % sorted.length][1]
     })
   }
+  return next
+}
 
+/** @type {(vertices: Vertex[], edges: Edge[], next: Int32Array) => Array<{loop: Loop, area: number}>} */
+const traceLoops = (vertices, edges, next) => {
   const loops = []
   const used = new Uint8Array(edges.length * 2)
   for (let start = 0; start < used.length; start++) {
@@ -270,6 +278,53 @@ const traceLoops = (vertices, edges) => {
     loops.push({ loop, area })
   }
   return loops
+}
+
+/**
+ * Joins regions into one, by leaving out every edge with a chosen region on both sides.
+ * @type {(arrangement: Arrangement, ids: Iterable<number>) => Omit<Region, "home">}
+ */
+const mergeRegions = ({ vertices, edges, regions, next }, ids) => {
+  const chosen = [...ids].map((id) => regions[id])
+  const owned = new Uint8Array(edges.length * 2)
+  for (const { loops } of chosen) for (const loop of loops) for (const h of loop) owned[h] = 1
+  /** @type {(h: number) => boolean} */
+  const isEdge = (h) => owned[h] === 1 && !owned[h ^ 1]
+
+  /** @type {Loop[]} */
+  const loops = []
+  const used = new Uint8Array(edges.length * 2)
+  for (const { loops: around } of chosen) {
+    for (const start of around.flat()) {
+      if (used[start] || !isEdge(start)) continue
+      /** @type {Loop} */
+      const loop = []
+      for (let h = start; !used[h]; ) {
+        used[h] = 1
+        loop.push(h)
+        h = next[h]
+        // Swing past any edges that were left out, round the same vertex.
+        while (!isEdge(h)) h = next[h ^ 1]
+      }
+      loops.push(loop)
+    }
+  }
+
+  const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity }
+  let area = 0
+  let largest = chosen[0]
+  for (const region of chosen) {
+    box.x0 = Math.min(box.x0, region.box.x0)
+    box.y0 = Math.min(box.y0, region.box.y0)
+    box.x1 = Math.max(box.x1, region.box.x1)
+    box.y1 = Math.max(box.y1, region.box.y1)
+    area += region.area
+    if (region.area > largest.area) largest = region
+  }
+  const middle = interiorPoint(vertices, edges, { loops, box })
+  // The search can miss every part of a shape that's scattered over the page.
+  const point = contains(vertices, edges, { loops, box }, ...middle) ? middle : largest.point
+  return { loops, area, box, point }
 }
 
 /** @type {(vertices: Vertex[], edges: Edge[]) => number[]} */
@@ -405,10 +460,11 @@ const createLocator = (vertices, edges, regions, bounds) => {
 const buildArrangement = (prims, { bounds, tolerance, maxVertices }) => {
   const { vertices, edges } = splitIntoEdges(prims, bounds, tolerance, maxVertices)
   const component = labelComponents(vertices, edges)
+  const next = orderHalfEdges(vertices, edges)
   /** @type {Region[]} */
   const regions = []
   const holes = []
-  for (const { loop, area } of traceLoops(vertices, edges)) {
+  for (const { loop, area } of traceLoops(vertices, edges, next)) {
     const home = component[startOf(edges, loop[0])]
     if (area > 0) {
       const box = boundsOf(vertices, edges, loop)
@@ -436,8 +492,9 @@ const buildArrangement = (prims, { bounds, tolerance, maxVertices }) => {
     vertices,
     edges,
     regions,
+    next,
     findRegion: createLocator(vertices, edges, regions, bounds),
   }
 }
 
-export { buildArrangement, startOf, endOf, headingOf, contains }
+export { buildArrangement, mergeRegions, startOf, endOf, headingOf, contains }

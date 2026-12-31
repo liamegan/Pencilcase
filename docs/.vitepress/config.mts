@@ -42,6 +42,7 @@ const sidebar: DefaultTheme.SidebarMulti = {
       items: [
         { text: "Overview", link: "/" },
         ...packages.map(({ name, title }) => ({ text: title, link: `/${name}/` })),
+        { text: "Screen or paper", link: "/screen-or-paper" },
         { text: "Roadmap", link: "/roadmap" },
       ],
     },

@@ -6,7 +6,7 @@ title: Overview
 
 Small libraries for drawing with code, on screen or with a pen plotter. {.lead}
 
-They return points and SVG strings and never touch the DOM, so the same code runs in an interactive page and in a Node script that writes files. Use one on its own, or put them together.
+Nearly everything works on plain points without touching the DOM, so the same code runs in an interactive page and in a Node script that writes files. Use one on its own, or put them together.
 
 ## SVGriddle
 
@@ -34,7 +34,7 @@ Cut lines to any shape, or fill it with hatching. Reach for it when artwork shou
 
 ## Easel
 
-Draw lines as SVG, straight into a page or as a file. Reach for it when you have lines from any of the other packages and want to see them.
+Show lines as SVG, straight into a page or as a file. Reach for it when you have lines from any of the other packages and want to see them. To plot them, use [Penup](#penup).
 
 <Example src="easel/fade" label="Rings that get wider and change colour towards the middle of a blob" :height="300" />
 
@@ -58,7 +58,7 @@ Write text as single pen strokes, rather than outlines. Reach for it when a draw
 
 ## Penup
 
-Get lines ready for a pen plotter: tidy them, order them to save time, and write an SVG with a layer for each pen. Reach for it when a drawing is finished and you want it on paper.
+Get lines ready for a pen plotter: tidy them, order them to save time, and write an SVG with a layer for each pen. Reach for it when a drawing is finished and you want it on paper. To show it on screen, use [Easel](#easel).
 
 <Example src="penup/travel" label="A honeycomb, with dashes where the pen travels between lines" :height="300" />
 
@@ -87,6 +87,10 @@ SVGriddle's cells are shapes, so Contourist can fill them. Here every cell of a 
 <Example src="contourist/cells" label="A grid where each cell is filled with its own rings" :height="300" />
 
 [See how it's done](/contourist/lines/shapes#from-svgriddle), then [plot the grid and its rings with two pens](/penup/guides/layers).
+
+## Screen or paper
+
+Easel and Penup both take layers of lines, so you can design with one and plot with the other. [See how they differ](/screen-or-paper).
 
 ## Grid plotter
 

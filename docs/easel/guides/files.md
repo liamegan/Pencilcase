@@ -43,7 +43,7 @@ import { plan } from "@liamegan1/penup"
 writeFileSync("plot.svg", plan(layers, page).toSVG())
 ```
 
-Penup needs points, so use SVGriddle's `strokeLines()` in place of `strokes()`. It doesn't take `fill` or `attributes`, as a pen can't draw them.
+Penup needs points, so use SVGriddle's `strokeLines()` in place of `strokes()`. It doesn't take `fill` or `attributes`, as a pen can't draw them. [Screen or paper](/screen-or-paper) compares the two.
 
 ## Let people download it
 

@@ -20,6 +20,8 @@ plot.stats().seconds // a rough plotting time
 plot.layers[1].lines // the tidied lines
 ```
 
+Penup is for plotting. To show lines on screen exactly as they are, use [Easel](../easel), which takes the same layers. [Screen or paper](https://liamegan.github.io/Pencilcase/screen-or-paper) compares them.
+
 ## Install
 
 ```sh

@@ -225,20 +225,18 @@ export const packages: Package[] = [
           { text: "Working with cells", link: "/cells/working-with-cells" },
           { text: "Drawing inside cells", link: "/cells/drawing-inside" },
           { text: "Merging cells", link: "/cells/merging" },
+          { text: "Vertices and edges", link: "/cells/vertices-and-edges" },
         ],
       },
       {
         text: "Guides",
         items: [
           { text: "Interactive apps", link: "/guides/interactive-apps" },
+          { text: "Finding and snapping", link: "/guides/finding" },
           { text: "Pen plotting", link: "/guides/pen-plotting" },
           { text: "Limits and precision", link: "/guides/limits" },
           { text: "Upgrading to 2.0", link: "/guides/upgrading" },
         ],
-      },
-      {
-        text: "Project",
-        items: [{ text: "Roadmap", link: "/roadmap" }],
       },
     ],
   },

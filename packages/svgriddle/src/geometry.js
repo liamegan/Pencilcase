@@ -81,6 +81,16 @@ const pointAt = (p, t) =>
     : p.dir.scaleNew(t).add(p.from)
 
 /**
+ * An edge of the combined grid as a primitive of its own.
+ * @type {(vertices: Array<{x: number, y: number}>, e: import("./arrangement.js").Edge) => Prim}
+ */
+const primOf = (vertices, e) => {
+  if (e.arc) return curve(new Vec2(e.cx, e.cy), e.r, e.a0, e.span)
+  const [a, b] = [vertices[e.a], vertices[e.b]]
+  return line(new Vec2(a.x, a.y), new Vec2(b.x, b.y))
+}
+
+/**
  * Inverse of `pointAt`.
  * @param {Prim} p
  * @param {Vec2} point
@@ -222,4 +232,4 @@ const frame = ({ x0, y0, x1, y1 }) => {
   return corners.map((corner, i) => line(corner, corners[(i + 1) % 4]))
 }
 
-export { TAU, mod, line, curve, segment, arc, pointAt, locate, intersect, clip, frame }
+export { TAU, mod, line, curve, segment, arc, pointAt, primOf, locate, intersect, clip, frame }

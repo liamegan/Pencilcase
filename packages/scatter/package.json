@@ -1,7 +1,7 @@
 {
   "name": "@liamegan1/scatter",
   "version": "0.1.0",
-  "description": "Fill a shape with evenly spread points, or with packed circles that never overlap.",
+  "description": "Fill a shape with evenly spread points, or with circles and motifs packed so they never overlap.",
   "type": "module",
   "license": "MIT",
   "author": "Liam Egan",
@@ -14,6 +14,7 @@
     "poisson-disc",
     "blue-noise",
     "circle-packing",
+    "shape-packing",
     "scatter",
     "stippling",
     "svg",

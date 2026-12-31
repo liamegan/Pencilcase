@@ -1,12 +1,8 @@
 # Roadmap
 
-What might join Pencilcase next, roughly in order. Nothing here is available yet, and the names may change. {.lead}
+What might come next. Everything planned so far has been built, apart from Drawer. {.lead}
 
-Every package will swap artwork as plain points: lists of `[x, y]`, or `{ points, closed }`. None will depend on another's classes, so you can use each one alone.
-
-## More for Scatter
-
-[Scatter](/scatter/) spreads points and packs circles now. Packing motifs of any shape would come next, so that they fit together closely.
+Any new package will swap artwork as plain points, like the rest: lists of `[x, y]`, or `{ points, closed }`. None depends on another's classes, so you can use each one alone.
 
 ## Drawer
 

@@ -178,7 +178,7 @@ export const packages: Package[] = [
     name: "scatter",
     title: "Scatter",
     description:
-      "Fill a shape with evenly spread points, or with packed circles that never overlap.",
+      "Fill a shape with evenly spread points, or with circles and motifs packed so they never overlap.",
     sidebar: [
       {
         text: "Getting started",
@@ -193,6 +193,7 @@ export const packages: Package[] = [
         items: [
           { text: "Points", link: "/guides/points" },
           { text: "Circles", link: "/guides/circles" },
+          { text: "Motifs", link: "/guides/motifs" },
         ],
       },
     ],

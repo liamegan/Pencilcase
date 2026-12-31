@@ -66,7 +66,7 @@ Get lines ready for a pen plotter: tidy them, order them to save time, and write
 
 ## Scatter
 
-Fill a shape with evenly spread points, or with circles that fit together. Reach for it when you want dots, bubbles, or a place to put each of many motifs.
+Fill a shape with evenly spread points, or with circles or motifs that fit together. Reach for it when you want dots, bubbles, or a place to put each of many motifs.
 
 <Example src="scatter/bubbles" label="A blob filled with circles of many sizes" :height="300" />
 
@@ -98,4 +98,4 @@ A page for designing grids without writing any code. Overlay them, draw in the c
 
 [Open the grid plotter](https://liamegan.github.io/Pencilcase/grid-plotter/)
 
-More packages are planned. See the [roadmap](/roadmap).
+The [roadmap](/roadmap) has what might come next.

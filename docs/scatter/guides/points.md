@@ -35,6 +35,8 @@ Points at least twice a motif's radius apart leave room for one on each:
 
 A point can be right on the shape's edge, so a motif there would stick out. This example uses [Flowlines' `distance`](/flowlines/guides/normals#distance) to leave a margin.
 
+To fit motifs closely together, use [`packMotifs`](/scatter/guides/motifs) instead.
+
 ## Speed
 
 Half the spacing gives about four times as many points, and takes at least four times as long. An A4 page at 1 mm has about 33,000 points, which took about half a second when we timed it.

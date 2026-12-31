@@ -21,6 +21,7 @@ A monorepo of drawing utilities, built with [Vite](https://vite.dev) and [pnpm](
 - `scripts/` builds packages for npm, and checks the result.
 - `apps/` holds tools built with them. [`grid-plotter`](apps/grid-plotter) goes live with the docs site.
 - `docs/` is the [documentation site](https://liamegan.github.io/Pencilcase/), with a section for each package.
+- `skills/pencilcase` teaches coding agents, such as Claude Code, to use the packages. Update it when a package's API changes.
 
 ## Development
 

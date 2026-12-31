@@ -12,6 +12,7 @@ Move the pointer over the grid to see a cell and its neighbours.
 
 - `grid.cells` lists every cell.
 - `grid.cellAt(x, y)` returns the cell at a point, or `null` off the page or in the margin. It's quick enough to call on every pointer move.
+- `grid.cellsIn(area)` and `grid.cellsAlong(points)` find the cells [in a box or under a brush](/svgriddle/guides/finding).
 
 ## Describe a cell
 
@@ -21,10 +22,12 @@ Move the pointer over the grid to see a cell and its neighbours.
 | `area` | Area, with holes taken out |
 | `bounds` | The smallest rectangle around it: `{ x0, y0, x1, y1 }` |
 | `point` | An `[x, y]` inside it, clear of its edges and holes |
+| `centroid` | Its balance point, for sorting or gradients. It can be outside a curved or hollow cell |
 | `contains(x, y)` | Whether a point is inside it |
 | `polygons(flatness)` | Its outline and holes [as points](/svgriddle/cells/drawing-inside) |
 | `inscribedCircle()` | [The largest circle that fits inside it](/svgriddle/cells/drawing-inside#the-largest-circle) |
 | `neighbours()` | The cells that share an edge with it |
+| `vertices()` | [The vertices round it](/svgriddle/cells/vertices-and-edges), in order |
 
 To treat several cells as one, [merge them](/svgriddle/cells/merging).
 

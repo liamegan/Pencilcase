@@ -262,6 +262,40 @@ const orderHalfEdges = (vertices, edges) => {
   return next
 }
 
+/**
+ * How far the middle of a region is from an origin, times the region's area. An origin near
+ * the region keeps rounding errors small.
+ * @type {(vertices: Vertex[], edges: Edge[], loops: Loop[], ox: number, oy: number) => [number, number]}
+ */
+const momentsOf = (vertices, edges, loops, ox, oy) => {
+  let [mx, my] = [0, 0]
+  for (const h of loops.flat()) {
+    const e = edges[h >> 1]
+    const sign = h & 1 ? -1 : 1
+    if (!e.arc) {
+      const [ax, ay] = [vertices[e.a].x - ox, vertices[e.a].y - oy]
+      const [bx, by] = [vertices[e.b].x - ox, vertices[e.b].y - oy]
+      mx += (sign * (by - ay) * (ax * ax + ax * bx + bx * bx)) / 6
+      my -= (sign * (bx - ax) * (ay * ay + ay * by + by * by)) / 6
+      continue
+    }
+    const [cx, cy, r] = [e.cx - ox, e.cy - oy, e.r]
+    // Both are Green's theorem, integrated along the arc.
+    /** @type {(t: number) => [number, number]} */
+    const at = (t) => {
+      const [sin, cos] = [Math.sin(t), Math.cos(t)]
+      return [
+        cx * cx * sin + cx * r * (t + sin * cos) + r * r * (sin - sin ** 3 / 3),
+        -cy * cy * cos + cy * r * (t - sin * cos) + r * r * (cos ** 3 / 3 - cos),
+      ]
+    }
+    const [from, to] = [at(e.a0), at(e.a0 + e.span)]
+    mx += (sign * r * (to[0] - from[0])) / 2
+    my += (sign * r * (to[1] - from[1])) / 2
+  }
+  return [mx, my]
+}
+
 /** @type {(vertices: Vertex[], edges: Edge[], next: Int32Array) => Array<{loop: Loop, area: number}>} */
 const traceLoops = (vertices, edges, next) => {
   const loops = []
@@ -497,4 +531,4 @@ const buildArrangement = (prims, { bounds, tolerance, maxVertices }) => {
   }
 }
 
-export { buildArrangement, mergeRegions, startOf, endOf, headingOf, contains }
+export { boundsOf, buildArrangement, contains, endOf, headingOf, mergeRegions, momentsOf, startOf }

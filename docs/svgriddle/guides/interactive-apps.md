@@ -22,6 +22,10 @@ const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(
 
 Every `combine` makes new cells. Store each cell's `point`, and find the cells again after a change. A mark can land in a cell with another mark, or off the page, so expect fewer cells than marks.
 
+## Snap, select and brush
+
+[Finding and snapping](/svgriddle/guides/finding) covers snapping to the grid, selecting cells with a box, and brushing over them quickly.
+
 ## Use few elements
 
 A dense grid has thousands of cells. Draw all the lines as one path with `grid.path()`, and join the filled cells into another. Use `cellAt` to find what was clicked rather than giving each cell its own element.

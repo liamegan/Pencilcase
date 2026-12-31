@@ -23,6 +23,29 @@ const small = grid.cells.filter((cell) => cell.area < 40)
 grid.strokes(small)
 ```
 
+## Leave out the border
+
+The page's edges count as lines, so there's a border round the drawing. To leave it out:
+
+```js
+grid.strokes(undefined, { frame: false }) // every other line
+grid.strokes(small, { frame: false })
+```
+
+## A pen for each grid
+
+Pass [edges](/svgriddle/cells/vertices-and-edges) to get only those. Each one knows the grid it came from:
+
+```js
+const squares = square()
+const circles = polar()
+const grid = combine([squares, circles], page)
+
+const linesOf = (one) => grid.strokeLines(grid.edges.filter((edge) => edge.grid === one))
+```
+
+Where grids overlap, a line belongs to the first one that has it.
+
 ## Get points instead
 
 `strokeLines()` returns the same strokes as points, for code that works on points rather than paths. Each has its `points`, and `closed` says whether it returns to the first one:
@@ -38,6 +61,7 @@ Arcs become short straight lines that stray from the curve by at most 0.1. Pass 
 ```js
 grid.strokeLines(small, 0.02)
 grid.strokeLines(undefined, 0.02) // every line
+grid.strokeLines(undefined, 0.1, { frame: false }) // without the border
 ```
 
 ## Set the size

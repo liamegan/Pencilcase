@@ -12,9 +12,9 @@ Use it for a clean silhouette, or to run artwork across several cells without a 
 
 ## What you get
 
-A merged shape has most of what a [cell](/svgriddle/cells/working-with-cells#describe-a-cell) does: `path()`, `area`, `bounds`, `point`, `contains()`, `polygons()` and `inscribedCircle()`.
+A merged shape has most of what a [cell](/svgriddle/cells/working-with-cells#describe-a-cell) does: `path()`, `area`, `bounds`, `point`, `centroid`, `contains()`, `polygons()` and `inscribedCircle()`.
 
-It isn't one of the grid's cells, so it has no `id` or `neighbours()`, and `cellAt()` still finds the original cells.
+It isn't one of the grid's cells, so it has no `id`, `neighbours()` or `vertices()`, and `cellAt()` still finds the original cells.
 
 You need at least one cell. With none, `merge` throws a `RangeError`.
 

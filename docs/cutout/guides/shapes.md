@@ -30,13 +30,13 @@ const shape = cells.flatMap((cell) => cell.polygons())
 
 ## From Contourist
 
-Closed lines are loops too. The rings at one step make a shape that's smaller than the one they came from, which leaves an even gap round the edge:
+Closed lines are loops too, so you can hatch the space inside a ring:
 
 ```js
 const drawing = trace(fromPolygons(shape), { width: 210, height: 297, spacing: 3 })
-const smaller = drawing.lines.filter((line) => line.step === 1)
+const ring = drawing.lines.filter((line) => line.step === 1)
 
-hatch(smaller, { spacing: 2 })
+hatch(ring, { spacing: 2 })
 ```
 
-Leave out `gaps`, `length` and `wobble` for this, as an open line has no inside. Contourist works on a grid of pixels, so the gap is very close to even rather than exact.
+Leave out `gaps`, `length` and `wobble` for this, as an open line has no inside. If all you want is a smaller shape, [`inset`](/cutout/guides/insetting) is simpler and more exact.

@@ -26,7 +26,7 @@ Turn any shape into contour lines, waves, spirals and hatching, then draw letter
 
 ## Cutout
 
-Cut lines to any shape, or fill it with hatching. Reach for it when artwork should stop at an edge.
+Cut lines to any shape, fill it with hatching, or merge and inset shapes. Reach for it when artwork should stop at an edge.
 
 <Example src="cutout/clip" label="Waves cut to the inside or the outside of a star" :height="300" />
 

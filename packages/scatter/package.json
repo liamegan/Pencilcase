@@ -1,6 +1,6 @@
 {
   "name": "@liamegan1/scatter",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Fill a shape with evenly spread points, or with circles and motifs packed so they never overlap.",
   "type": "module",
   "license": "MIT",

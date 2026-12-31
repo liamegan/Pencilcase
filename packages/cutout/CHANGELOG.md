@@ -1,5 +1,11 @@
 # @liamegan1/cutout
 
+## 0.3.0
+
+### Minor Changes
+
+- [#30](https://github.com/liamegan/Pencilcase/pull/30) [`e97f5b3`](https://github.com/liamegan/Pencilcase/commit/e97f5b379e357983dfdb171047a96a2f57796316) Thanks [@liamegan](https://github.com/liamegan)! - Add `merge()`, which joins shapes into one without the lines between them, and `inset()`, which shrinks or grows a shape by an even distance.
+
 ## 0.2.0
 
 ### Minor Changes

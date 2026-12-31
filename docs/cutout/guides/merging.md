@@ -17,6 +17,8 @@ merge(cells.map((cell) => cell.polygons())) // SVGriddle's cells
 - **Shapes that don't touch**, or only meet at a corner, stay as separate outlines in the same shape.
 - **A shape's own holes** stay open, unless another shape covers them.
 
+For cells of one grid, SVGriddle's own [`grid.merge`](/svgriddle/cells/merging) does the same, and keeps curves as true curves in SVG paths.
+
 ## Draw the result
 
 A shape is a list of loops, so close each one to draw it as lines:

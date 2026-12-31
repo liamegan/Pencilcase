@@ -224,6 +224,7 @@ export const packages: Package[] = [
         items: [
           { text: "Working with cells", link: "/cells/working-with-cells" },
           { text: "Drawing inside cells", link: "/cells/drawing-inside" },
+          { text: "Merging cells", link: "/cells/merging" },
         ],
       },
       {

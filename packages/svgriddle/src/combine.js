@@ -1,7 +1,8 @@
 import { checkPositive } from "@liamegan1/shared"
 import { frame } from "./geometry.js"
 import { buildGrid } from "./grids.js"
-import { buildArrangement, contains } from "./arrangement.js"
+import { buildArrangement, contains, mergeRegions } from "./arrangement.js"
+import { largestCircle } from "./circle.js"
 import {
   primitivesPath,
   halfEdgesPath,
@@ -16,13 +17,53 @@ import { resolveOptions } from "./options.js"
  * @typedef {import("./index.js").CombinedGrid} CombinedGridShape
  * @typedef {import("./index.js").Grid} Grid
  * @typedef {import("./index.js").Options} Options
+ * @typedef {import("./index.js").Shape} Shape
  * @typedef {import("./arrangement.js").Arrangement} Arrangement
  */
 
 const DEFAULT_FLATNESS = 0.1
 
+/** @implements {Shape} */
+class Area {
+  #arrangement
+  #region
+
+  /**
+   * @param {Arrangement} arrangement
+   * @param {Omit<import("./arrangement.js").Region, "home">} region
+   */
+  constructor(arrangement, region) {
+    this.#arrangement = arrangement
+    this.#region = region
+    this.area = region.area
+    this.bounds = region.box
+    this.point = region.point
+  }
+
+  path() {
+    return this.#region.loops.map((loop) => halfEdgesPath(this.#arrangement, loop)).join("")
+  }
+
+  /** @type {Shape["contains"]} */
+  contains(x, y) {
+    const { vertices, edges } = this.#arrangement
+    return contains(vertices, edges, this.#region, x, y)
+  }
+
+  /** @type {Shape["polygons"]} */
+  polygons(flatness = DEFAULT_FLATNESS) {
+    checkPositive("flatness", flatness)
+    return this.#region.loops.map((loop) => loopPoints(this.#arrangement, loop, flatness))
+  }
+
+  inscribedCircle() {
+    const { vertices, edges } = this.#arrangement
+    return largestCircle(vertices, edges, this.#region)
+  }
+}
+
 /** @implements {CellShape} */
-class Cell {
+class Cell extends Area {
   /** @type {Combined} */
   #grid
 
@@ -31,46 +72,19 @@ class Cell {
    * @param {number} id
    */
   constructor(grid, id) {
-    const { area, box, point } = grid.arrangement.regions[id]
+    super(grid.arrangement, grid.arrangement.regions[id])
     this.#grid = grid
     this.id = id
-    this.area = area
-    this.bounds = box
-    this.point = point
-  }
-
-  get #region() {
-    return this.#grid.arrangement.regions[this.id]
-  }
-
-  path() {
-    return this.#region.loops
-      .map((loop) => halfEdgesPath(this.#grid.arrangement, loop))
-      .join("")
   }
 
   neighbours() {
-    const { owners, cells } = this.#grid
+    const { arrangement, owners, cells } = this.#grid
     const ids = new Set()
-    for (const loop of this.#region.loops) for (const h of loop) ids.add(owners[h ^ 1])
+    for (const loop of arrangement.regions[this.id].loops) for (const h of loop) ids.add(owners[h ^ 1])
     // -1 is the outside of the page; the cell itself is across any loose end.
     ids.delete(-1)
     ids.delete(this.id)
     return [...ids].map((id) => cells[id])
-  }
-
-  /** @type {CellShape["contains"]} */
-  contains(x, y) {
-    const { vertices, edges } = this.#grid.arrangement
-    return contains(vertices, edges, this.#region, x, y)
-  }
-
-  /** @type {CellShape["polygons"]} */
-  polygons(flatness = DEFAULT_FLATNESS) {
-    checkPositive("flatness", flatness)
-    return this.#region.loops.map((loop) =>
-      loopPoints(this.#grid.arrangement, loop, flatness)
-    )
   }
 }
 
@@ -97,16 +111,34 @@ class Combined {
     return owners
   }
 
+  /**
+   * @param {string} what Used in the message.
+   * @param {Iterable<CellShape>} chosen
+   */
+  idsOf(what, chosen) {
+    const ids = new Set()
+    for (const cell of chosen) {
+      if (!cell || this.cells[cell.id] !== cell)
+        throw new TypeError(`${what} can only be made from this grid's own cells.`)
+      ids.add(cell.id)
+    }
+    return ids
+  }
+
+  /** @param {Iterable<CellShape>} chosen */
+  merge(chosen) {
+    const ids = this.idsOf("Merged shapes", chosen)
+    if (!ids.size) throw new RangeError("merge needs at least one cell.")
+    return new Area(this.arrangement, mergeRegions(this.arrangement, ids))
+  }
+
   /** @param {Iterable<CellShape>} [chosen] */
   edgeIds(chosen) {
     const { edges, regions } = this.arrangement
     if (!chosen) return edges.keys()
     const ids = new Set()
-    for (const cell of chosen) {
-      if (!cell || this.cells[cell.id] !== cell)
-        throw new TypeError("Strokes can only be made from this grid's own cells.")
-      for (const loop of regions[cell.id].loops) for (const h of loop) ids.add(h >> 1)
-    }
+    for (const id of this.idsOf("Strokes", chosen))
+      for (const loop of regions[id].loops) for (const h of loop) ids.add(h >> 1)
     return ids
   }
 }
@@ -135,6 +167,7 @@ const combine = (grids, options) => {
       .filter((vertex) => !vertex.seam)
       .map(({ x, y }) => ({ x, y })),
     cellAt: (x, y) => combined.cells[arrangement.findRegion(x, y)] ?? null,
+    merge: (cells) => combined.merge(cells),
     path: () => primitivesPath(prims),
     strokes: (cells) =>
       chainEdges(arrangement, combined.edgeIds(cells)).map((chain) =>

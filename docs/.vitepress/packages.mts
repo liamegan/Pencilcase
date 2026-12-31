@@ -55,7 +55,7 @@ export const packages: Package[] = [
   {
     name: "cutout",
     title: "Cutout",
-    description: "Cut lines to any shape, or fill it with hatching, as plain points for pen plotters and SVG.",
+    description: "Cut lines to any shape, fill it with hatching, or merge and inset shapes, as plain points for pen plotters and SVG.",
     sidebar: [
       {
         text: "Getting started",
@@ -71,6 +71,8 @@ export const packages: Package[] = [
           { text: "Shapes", link: "/guides/shapes" },
           { text: "Clipping", link: "/guides/clipping" },
           { text: "Hatching", link: "/guides/hatching" },
+          { text: "Merging", link: "/guides/merging" },
+          { text: "Insetting", link: "/guides/insetting" },
         ],
       },
     ],

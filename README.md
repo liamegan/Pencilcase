@@ -5,7 +5,7 @@ A monorepo of drawing utilities, built with [Vite](https://vite.dev) and [pnpm](
 | Package | What it does |
 | --- | --- |
 | [`contourist`](packages/contourist) | Turn any shape into contour lines, waves, spirals and hatching, then draw letters, shapes and other lines along them. |
-| [`@liamegan1/cutout`](packages/cutout) | Cut lines to any shape, or fill it with hatching, as plain points for pen plotters and SVG. |
+| [`@liamegan1/cutout`](packages/cutout) | Cut lines to any shape, fill it with hatching, or merge and inset shapes, as plain points for pen plotters and SVG. |
 | [`@liamegan1/easel`](packages/easel) | Draw lines as SVG, straight into a page or as a file, from points or path data. |
 | [`@liamegan1/flowlines`](packages/flowlines) | Fill a shape with evenly spaced lines that follow noise or any field, and bend round obstacles. |
 | [`@liamegan1/lettering`](packages/lettering) | Write text as single pen strokes, as plain points for pen plotters, laser cutters and SVG. |

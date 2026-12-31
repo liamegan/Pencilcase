@@ -47,3 +47,5 @@
 
 export { clip } from "./clip.js"
 export { hatch } from "./hatch.js"
+export { inset } from "./inset.js"
+export { merge } from "./merge.js"

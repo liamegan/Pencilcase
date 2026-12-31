@@ -4,7 +4,7 @@ title: Introduction
 
 # Introduction
 
-Cutout cuts lines to any shape, or fills it with hatching. {.lead}
+Cutout cuts lines to any shape, or fills it with hatching. It merges and insets shapes too. {.lead}
 
 A pen plotter ignores clip paths and draws everything, so Cutout cuts the lines themselves. Here it fills some of a grid's cells with hatching, and cuts one set of contour lines to fit others:
 
@@ -16,6 +16,8 @@ A pen plotter ignores clip paths and draws everything, so Cutout cuts the lines 
 
 - **[Clips](/cutout/guides/clipping).** It cuts lines exactly where they cross a shape's edge, and keeps the parts inside or outside.
 - **[Hatches](/cutout/guides/hatching).** It fills a shape with parallel lines at any angle and spacing, as separate lines or a zigzag.
+- **[Merges](/cutout/guides/merging).** It joins shapes into one, without the lines between them.
+- **[Insets](/cutout/guides/insetting).** It shrinks or grows a shape by an even distance.
 
 It takes and returns plain points and never touches the DOM, so the same code runs in an interactive page and in a Node script that writes files. It has no dependencies.
 

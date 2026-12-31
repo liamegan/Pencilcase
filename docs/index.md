@@ -98,4 +98,14 @@ A page for designing grids without writing any code. Overlay them, draw in the c
 
 [Open the grid plotter](https://liamegan.github.io/Pencilcase/grid-plotter/)
 
+## Use it with a coding agent
+
+There's a [skill](https://github.com/liamegan/Pencilcase/tree/main/skills/pencilcase) that teaches agents such as Claude Code which package to pick, and how to use them together. Add it with:
+
+```sh
+npx skills add liamegan/Pencilcase
+```
+
+Then ask for a drawing.
+
 The [roadmap](/roadmap) has what might come next.

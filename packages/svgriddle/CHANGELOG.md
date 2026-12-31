@@ -1,5 +1,16 @@
 # svgriddle
 
+## 2.1.0
+
+### Minor Changes
+
+- [#33](https://github.com/liamegan/Pencilcase/pull/33) [`d11a32b`](https://github.com/liamegan/Pencilcase/commit/d11a32bc8115052934d0cbeaec8cd97e1802be0f) Thanks [@liamegan](https://github.com/liamegan)! - - Add `grid.edges`. Each edge has its `ends`, `length`, `midpoint`, `cells()` and the `grid` it came from, and `strokes()` and `strokeLines()` can take edges as well as cells.
+  - Add `grid.snap()`, `grid.cellsIn()` and `grid.cellsAlong()`, for snapping, box selection and brushes.
+  - Add `vertex.cells()`, `vertex.neighbours()`, `cell.vertices()` and `centroid`.
+  - Add `{ frame: false }` to `strokes()` and `strokeLines()`, which leaves out the border round the page.
+
+- [#32](https://github.com/liamegan/Pencilcase/pull/32) [`d996a28`](https://github.com/liamegan/Pencilcase/commit/d996a28bf0f15356f60aedae2983c46b7a9e5ef8) Thanks [@liamegan](https://github.com/liamegan)! - Add `grid.merge()`, which joins cells into one shape without the lines between them, and `inscribedCircle()`, the largest circle that fits in a cell or a merged shape.
+
 ## 2.0.0
 
 ### Major Changes

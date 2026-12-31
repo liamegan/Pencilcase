@@ -1,6 +1,6 @@
 {
   "name": "svgriddle",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Overlay square, triangular, hexagonal, concentric, polar or custom grids and get every enclosed cell as SVG paths, with joined-up strokes for pen plotters.",
   "type": "module",
   "license": "MIT",

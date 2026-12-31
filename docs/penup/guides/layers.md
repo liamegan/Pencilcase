@@ -15,7 +15,7 @@ Each layer is everything one pen draws. {.lead}
 | `stroke` | `"#000"` | The colour on screen. |
 | `strokeWidth` | `0.3` | The width on screen, in the page's units. |
 
-The colour and width don't change what's plotted. Match them to your real pens to see how the drawing will look. [Easel](/easel/) takes the same layers, so you can use it to show a plot in a page.
+The colour and width don't change what's plotted. Match them to your real pens to see how the drawing will look. To show a plot in a page, [give its layers to Easel](/screen-or-paper#use-both).
 
 ## Order them
 

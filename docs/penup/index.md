@@ -21,8 +21,12 @@ This honeycomb was made from whole hexagons, so most of its edges are there twic
 
 It takes and returns plain points and never touches the DOM, so the same code runs in an interactive page and in a Node script that writes files. It has no dependencies.
 
+## Penup or Easel
+
+Penup is for plotting a drawing, so it changes the lines to suit a pen. [Easel](/easel/) is for looking at one, so it shows exactly what you give it, with fills and other styles. [Screen or paper](/screen-or-paper) compares them, and shows how to use both.
+
 ## What it leaves to you
 
-Penup doesn't make artwork, read SVG files or drive a plotter. Bring lines from your own code, from [Contourist](/contourist/) or from [SVGriddle](/svgriddle/), then open the finished SVG in your plotter's software.
+Penup doesn't make artwork, draw in a page, read SVG files or drive a plotter. Bring lines from your own code, from [Contourist](/contourist/) or from [SVGriddle](/svgriddle/), then open the finished SVG in your plotter's software.
 
 Start with [installation](/penup/getting-started/installation), then [your first plot](/penup/getting-started/first-plot).

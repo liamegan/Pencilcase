@@ -4,7 +4,7 @@ title: Introduction
 
 # Introduction
 
-Easel draws lines as SVG, straight into a page or as a file. {.lead}
+Easel shows your lines as SVG, straight into a page or as a file. {.lead}
 
 The other packages give you lines and leave drawing them to you. Easel is the short way to do that, in one call.
 
@@ -22,9 +22,7 @@ It takes lines from every Pencilcase package as they are, and your own points or
 
 ## Easel or Penup
 
-Easel shows exactly what you give it. [Penup](/penup/) gets a drawing ready for paper: it cuts lines to the page, removes doubled ones and puts them in a quick order.
-
-Both take layers of points with a `name`, `stroke` and `strokeWidth`, so you can look at a drawing with Easel while you work and plot it with Penup when it's done.
+Easel is for looking at a drawing, so it shows exactly what you give it. [Penup](/penup/) is for plotting one, so it changes the lines to suit a pen. [Screen or paper](/screen-or-paper) compares them, and shows how to use both.
 
 ## What it leaves to you
 

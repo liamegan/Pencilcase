@@ -17,7 +17,7 @@ draw(document.querySelector("svg"), layers, page) // in a page
 const file = toSVG(layers, { ...page, unit: "mm" }) // as text
 ```
 
-Easel shows exactly what you give it. To plot a drawing, pass its layers to [Penup](../penup), which cuts, tidies and orders the lines first. Penup needs points rather than path data, and has no fills.
+Easel shows exactly what you give it. To plot a drawing, pass its layers to [Penup](../penup), which cuts, tidies and orders the lines first. Penup needs points rather than path data, and has no fills. [Screen or paper](https://liamegan.github.io/Pencilcase/screen-or-paper) compares them.
 
 ## Install
 
